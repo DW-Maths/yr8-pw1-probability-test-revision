@@ -1,0 +1,1909 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probability Unit Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Lexend:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,500;0,600;1,500&display=swap">
+<style>
+:root{
+  --paper:#f6f8fc; --grid:#e6ebf4; --surface:#ffffff; --ink:#1b2333; --muted:#596378;
+  --line:#d3dae7; --accent:#2350b8; --accent-soft:#e3eafb; --shade:#f4b23d; --hover:#fbe3b4;
+  --ok:#1d8048; --ok-soft:#e1f3e8; --bad:#c13a3a; --bad-soft:#fbe6e6; --warn:#a66300;
+  --miss:#f08c00; --miss-soft:rgba(240,140,0,.28);
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Lexend", "Segoe UI", system-ui, sans-serif;
+  --f-math:"STIX Two Text", "Cambria Math", "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#10151f; --grid:#161d2b; --surface:#19202e; --ink:#e7ebf3; --muted:#a0aabd;
+  --line:#2f3a51; --accent:#86a8ff; --accent-soft:#25335a; --shade:#d4922b; --hover:#4a3a1c;
+  --ok:#5fcf8c; --ok-soft:#183626; --bad:#ff8585; --bad-soft:#3d1d22; --warn:#f0b35a; --miss:#ffa94d; --miss-soft:rgba(255,169,77,.3); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#10151f; --grid:#161d2b; --surface:#19202e; --ink:#e7ebf3; --muted:#a0aabd;
+  --line:#2f3a51; --accent:#86a8ff; --accent-soft:#25335a; --shade:#d4922b; --hover:#4a3a1c;
+  --ok:#5fcf8c; --ok-soft:#183626; --bad:#ff8585; --bad-soft:#3d1d22; --warn:#f0b35a; --miss:#ffa94d; --miss-soft:rgba(255,169,77,.3); color-scheme:dark}
+
+/* teacher results colours: green 76-100%, orange 50-75%, red below 50% */
+:root{--band-g:#b7e1cd; --band-g-ink:#0f3d23; --band-o:#fcd9a8; --band-o-ink:#5a3300; --band-r:#f4c7c3; --band-r-ink:#5c1612}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background-color:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;min-height:100vh}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 64px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:800;letter-spacing:-.01em}
+h2{font-size:1.5rem;font-weight:800}
+p{margin:0}
+.sn{font-family:var(--f-math);font-weight:600;font-size:1.12em}
+.muted{color:var(--muted)}
+.eyebrow{font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);font-weight:600}
+
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.top .bar{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.who{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 140px}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.step{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);font:600 .85rem var(--f-body);cursor:pointer;display:grid;place-items:center;padding:0}
+.step.cur{border-color:var(--accent);background:var(--accent);color:var(--surface)}
+.step.done{border-color:var(--accent);color:var(--accent)}
+.step:disabled{opacity:.4;cursor:not-allowed}
+.timer{font-variant-numeric:tabular-nums;font-weight:600;color:var(--muted);font-size:.95rem}
+.timer.over{color:var(--warn)}
+.top .bar{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.who{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 140px}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.step{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);font:600 .85rem var(--f-body);cursor:pointer;display:grid;place-items:center}
+.step.cur{border-color:var(--accent);background:var(--accent);color:var(--surface)}
+.step.done{border-color:var(--accent);color:var(--accent)}
+.step:disabled{opacity:.4;cursor:not-allowed}
+.timer{font-variant-numeric:tabular-nums;font-weight:600;color:var(--muted);font-size:.95rem}
+.timer.over{color:var(--warn)}
+.tr-end{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.btn.end-btn{padding:8px 14px;font-size:.88rem;border-radius:10px;min-height:44px;line-height:1.2}
+.end-confirm{max-width:1240px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px));display:flex;gap:12px;align-items:center;justify-content:flex-end;flex-wrap:wrap;border-top:1px solid var(--line)}
+.end-confirm p{margin:0}
+.end-btns{display:flex;gap:10px}
+.end-btns .btn{min-height:44px;padding:8px 18px}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:22px}
+.panel-head{display:grid;gap:6px}
+.q{display:grid;gap:12px;padding-top:18px;border-top:1px dashed var(--line);min-width:0}
+.panel-head + .q,.panel-head + .key + .q{border-top:0;padding-top:0}
+.q-top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.q-top > span:nth-child(2){flex:1 1 220px;min-width:0}
+.q-num{font-family:var(--f-display);font-weight:800;color:var(--accent)}
+.q-mark{margin-left:auto;font-weight:600;font-size:.9rem;padding:2px 10px;border-radius:99px}
+.q-mark:empty{display:none}
+.q.ok .q-mark{background:var(--ok-soft);color:var(--ok)}
+.q.part .q-mark{background:var(--accent-soft);color:var(--accent)}
+.q.bad .q-mark{background:var(--bad-soft);color:var(--bad)}
+.tip{font-size:.9rem;color:var(--muted);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.key{border-left:4px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 10px 10px 0;font-size:.95rem}
+.key ul{margin:4px 0 0;padding-left:20px}
+.ctx{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.step-lbl{font-size:.8rem;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+
+/* venn */
+.venn{width:100%;max-width:340px;height:auto;display:block;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.venn .bg{fill:var(--surface)}
+.venn .frame{fill:none;stroke:var(--ink);stroke-width:1.6;pointer-events:none}
+.venn .ring{fill:none;stroke:var(--ink);stroke-width:2.2;pointer-events:none}
+.venn .lbl{fill:var(--ink);font:600 14px var(--f-body);pointer-events:none}
+.venn .cnt{fill:var(--ink);font:600 18px var(--f-body);text-anchor:middle;pointer-events:none}
+.venn .reg{fill:transparent;stroke:none;outline:none}
+.clickable .reg{cursor:pointer}
+.chip-g circle{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+.chip-g text{fill:var(--ink);font:600 12px var(--f-body);text-anchor:middle;pointer-events:none}
+.chip-g{cursor:grab;touch-action:none}
+.chip-g.sel circle{stroke-width:3.5;fill:var(--surface)}
+.chip-g.okc circle{stroke:var(--ok);fill:var(--ok-soft)}
+.chip-g.badc circle{stroke:var(--bad);fill:var(--bad-soft)}
+.tray{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;padding:8px;border:1.5px dashed var(--line);border-radius:12px;align-items:center}
+.tray:empty::after{content:"All placed. Drag a card back here to remove it.";color:var(--muted);font-size:.85rem}
+.num,.card-w{touch-action:none;cursor:grab;border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--ink);font:600 1rem var(--f-body);user-select:none;-webkit-user-select:none}
+.num{width:40px;height:40px;border-radius:50%}
+.card-w{border-radius:10px;padding:6px 14px}
+.num.sel,.card-w.sel{background:var(--accent);color:var(--surface)}
+.num:focus-visible,.card-w:focus-visible,.step:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ghost{position:fixed;pointer-events:none;transform:translate(-50%,-60%) scale(1.1);z-index:50;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.drag-row{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:640px){.drag-row{grid-template-columns:1fr}}
+.match-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.match-item{display:grid;gap:8px;align-content:start;border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+.slot{width:100%;min-height:50px;border:1.5px dashed var(--accent);border-radius:10px;display:grid;place-items:center;color:var(--muted);font-size:.85rem}
+.slot.okc{border:2px solid var(--ok);background:var(--ok-soft)}
+.slot.badc{border:2px solid var(--bad);background:var(--bad-soft)}
+
+.venn-in,.tree-in{position:relative;width:100%;max-width:340px}
+.tree-in{max-width:440px}
+.venn-in .venn{max-width:none}
+.venn-in input,.tree-in input{position:absolute;transform:translate(-50%,-50%);width:3.1em}
+.tree-in input{width:3.4em;padding:3px 2px!important}
+.tree{width:100%;height:auto;display:block}
+.tree line{stroke:var(--ink);stroke-width:1.8}
+.tree text{fill:var(--ink);font:600 16px var(--f-body);text-anchor:middle;dominant-baseline:central}
+.tree .nodebg{fill:var(--surface)}
+.tree .hdr{font:500 12px var(--f-body);fill:var(--muted)}
+
+input.box{font:600 1rem var(--f-body);text-align:center;padding:6px 4px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-variant-numeric:tabular-nums;width:5em}
+input.box:focus{border-color:var(--accent);outline:none}
+input.box.okc,select.okc{border-color:var(--ok);background:var(--ok-soft)}
+input.box.badc,select.badc{border-color:var(--bad);background:var(--bad-soft)}
+input.frac{width:6.4em}
+select.dd{width:100%;font:500 .95rem var(--f-body);padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);max-width:100%}
+.eq{font-weight:600;color:var(--muted)}
+.prob-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px 22px}
+.prob{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ans-grp{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
+.prob-item{display:grid;gap:8px;align-content:start;min-width:0}
+.sel-item{display:grid;gap:8px;min-width:0}
+.tiles{display:flex;flex-wrap:wrap;gap:8px}
+.tile{width:46px;height:46px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:600 1.05rem var(--f-body);cursor:pointer}
+.tile[aria-pressed="true"]{background:var(--shade);border-color:var(--shade);color:#1b2333}
+.tile.okc{outline:3px solid var(--ok);outline-offset:1px}
+.tile.badc{outline:3px solid var(--bad);outline-offset:1px}
+.tiles.missing{border-radius:10px;padding:4px}
+
+.tw-wrap{overflow-x:auto}
+table.tw{border-collapse:collapse;font-variant-numeric:tabular-nums}
+table.tw th,table.tw td{border:1.5px solid var(--ink);padding:6px 10px;text-align:center;min-width:64px}
+table.tw th{background:var(--paper);font-weight:600;font-size:.95rem}
+table.tw td{font-weight:600;font-size:1.05rem}
+table.tw td input.box{width:3.6em}
+.pair{display:flex;flex-wrap:wrap;gap:24px;align-items:center}
+
+.nav{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.btn{font:600 1rem var(--f-body);border-radius:12px;padding:12px 22px;border:1.5px solid var(--accent);cursor:pointer;background:var(--surface);color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--surface)}
+.btn.check{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.nav-hint{flex-basis:100%;text-align:right;font-size:.88rem;color:var(--muted)}
+
+.hero{display:grid;gap:14px;padding-block:18px 26px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.field{display:grid;gap:6px}
+.field label{font-weight:600;font-size:.9rem}
+.field input{font:500 1.05rem var(--f-body);padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.field input:focus{border-color:var(--accent);outline:none}
+.parts-list{display:grid;gap:8px;margin:0;padding:0;list-style:none;counter-reset:p}
+.parts-list li{display:flex;gap:12px;align-items:baseline;counter-increment:p}
+.parts-list li::before{content:counter(p);font-family:var(--f-display);font-weight:800;color:var(--accent);width:1.2em}
+.preview-note{font-size:.9rem;border:1px dashed var(--warn);color:var(--warn);border-radius:10px;padding:8px 12px}
+.ex code{font:600 1rem var(--f-body);background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:2px 8px}
+
+.save{padding:12px 14px;border-radius:12px;border:1px solid var(--line);font-weight:500}
+.save.ok{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.save.bad{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.save.wait{color:var(--muted)}
+.fb{border-left:4px solid var(--bad);background:var(--bad-soft);border-radius:0 10px 10px 0;padding:10px 14px;font-size:.92rem;display:grid;gap:8px;min-width:0}
+.fb b.fb-h{color:var(--bad)}
+.fb .venn{max-width:190px}
+.fb table.tw th,.fb table.tw td{padding:3px 8px;min-width:44px;font-size:.92rem}
+.part-result{border-radius:12px;padding:12px 16px;font-weight:500;display:grid;gap:4px}
+.part-result.good{background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok)}
+.part-result.mixed{background:var(--accent-soft);color:var(--ink);border:1px solid var(--accent)}
+.part-result strong{font-family:var(--f-display);font-size:1.25rem}
+table.scores{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+table.scores th,table.scores td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+table.scores th{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+table.scores td.n{text-align:right;font-weight:600;white-space:nowrap}
+table.scores tr.total td{border-bottom:0;border-top:2px solid var(--ink);font-family:var(--f-display);font-weight:800;font-size:1.25rem}
+.scores-wrap{overflow-x:auto}
+
+@keyframes missPulse{0%,100%{box-shadow:0 0 0 0 var(--miss-soft)}50%{box-shadow:0 0 0 7px var(--miss-soft)}}
+.missing{border-color:var(--miss)!important;animation:missPulse 1s ease-in-out infinite}
+input.box.missing,select.missing,.tray.missing,.slot.missing,.tiles.missing{background-color:var(--miss-soft)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.nav-hint.warn{color:var(--miss);font-weight:600}
+/* inputs at 16px or more so phones don't zoom in when a box is tapped */
+@media (pointer:coarse){
+  input.box,select.dd,.field input{font-size:16px}
+  .step{width:40px;height:40px;font-size:.95rem}
+  .tile{width:48px;height:48px}
+  #resTable thead th .sortbtn{min-height:40px;padding:8px 6px;margin:-8px -6px}
+}
+.class-tag{display:inline-flex;gap:8px;align-items:center;font-weight:600;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;align-self:end}
+
+/* live sending status (student) */
+.live-stat{font-size:.82rem;font-weight:600;padding:3px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.live-stat.ok{color:var(--ok);border-color:var(--ok);background:var(--ok-soft)}
+.live-stat:empty{display:none}
+
+/* teacher screen */
+.link-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.link-row input{flex:1 1 280px;min-width:0;font:500 1rem var(--f-body);padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.copy-msg{font-size:.88rem;color:var(--ok);font-weight:600}
+.res-head{display:flex;gap:12px 18px;align-items:center;flex-wrap:wrap}
+.res-head h2{flex:1 1 auto}
+.counts{font-weight:600;font-variant-numeric:tabular-nums}
+.conn{display:inline-flex;align-items:center;gap:8px;font-size:.88rem;color:var(--muted)}
+.conn .dot{width:10px;height:10px;border-radius:50%;background:var(--muted)}
+.conn.live .dot{background:var(--ok)}
+.conn.wait .dot{background:var(--miss)}
+.conn.bad .dot{background:var(--bad)}
+.conn.bad{color:var(--bad)}
+.t-warn{color:var(--bad);font-weight:500}
+.linkbtn{font:inherit;color:var(--accent);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+#tSaved h2{font-size:1.15rem;margin-top:8px}
+.saved-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px;margin-top:10px}
+.saved-btn{display:grid;gap:2px;text-align:left;font:500 .95rem var(--f-body);color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+.saved-btn b{font-family:var(--f-display);font-size:1.1rem}
+.saved-btn:hover{border-color:var(--accent)}
+.res-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+/* Name column stays in view while the results table scrolls sideways on a narrow screen */
+table.res th:first-child,table.res td.name{position:sticky;left:0;z-index:1;background:var(--surface);box-shadow:1px 0 0 var(--line)}
+/* Bigger tap targets on touch screens */
+table.res{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.95rem}
+table.res th,table.res td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+table.res th{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;line-height:1.25}
+table.res th.pc,table.res td.pc{text-align:center;min-width:64px}
+table.res td.pc{font-weight:600;border-left:2px solid var(--surface)}
+table.res td.name{font-weight:600;min-width:120px;max-width:220px;overflow-wrap:break-word}
+#teacher.wrap{max-width:1180px}
+table.res td:last-child,table.res th:last-child{white-space:nowrap}
+table.res th .sortbtn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;border-radius:6px;padding:2px 4px;margin:-2px -4px}
+table.res th.pc .sortbtn{justify-content:center}
+table.res th .sortbtn:hover{color:var(--ink);background:var(--paper)}
+table.res th .sortbtn:focus-visible{outline:2px solid var(--accent, #2563eb);outline-offset:1px}
+table.res th .arrow{opacity:.35;font-size:.9em;letter-spacing:0}
+table.res th .arrow.on{opacity:1;color:var(--ink)}
+td.pc.g{background:var(--band-g);color:var(--band-g-ink)}
+td.pc.o{background:var(--band-o);color:var(--band-o-ink)}
+td.pc.r{background:var(--band-r);color:var(--band-r-ink)}
+td.status{white-space:nowrap}
+td.status.fin{color:var(--ok);font-weight:600}
+td.status.ended{color:var(--warn);font-weight:600}
+td.pc.nd{color:var(--muted);font-style:italic;font-size:.9em}
+.empty{color:var(--muted);text-align:center;padding:26px 8px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.confirm{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--bad-soft);border:1px solid var(--bad);border-radius:12px;padding:10px 14px}
+.btn.danger{border-color:var(--bad);color:var(--bad)}
+.btn.danger.solid{background:var(--bad);color:var(--surface)}
+.print-title{display:none}
+@media print{
+  @page{size:A4 landscape;margin:10mm}
+  body{background:#fff;background-image:none;color:#000}
+  body::before,.no-print,#app,#top{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .panel{border:0;padding:0;background:#fff}
+  .print-title{display:block;font:700 16pt var(--f-display);margin-bottom:8px;color:#000}
+  table.res{font-size:9pt;color:#000;width:100%;table-layout:auto}
+  table.res th,table.res td{padding:5px 5px}
+  table.res th.pc,table.res td.pc{min-width:0}
+  table.res th{color:#333}
+  table.res th .arrow{display:none}
+  table.res th,table.res td{border-bottom:1px solid #bbb}
+  table.res td.pc{-webkit-print-color-adjust:exact;print-color-adjust:exact;border-left:2px solid #fff}
+  td.pc.g{background:#b7e1cd!important;color:#0f3d23}
+  td.pc.o{background:#fcd9a8!important;color:#5a3300}
+  td.pc.r{background:#f4c7c3!important;color:#5c1612}
+}
+/* ---------- Student top banner ----------
+   Laptop: one row (name · class, status, part circles, timer, End my task at the far right).
+   Phone: two compact rows. */
+.live-stat .ls-short{display:none}
+@media (min-width:561px) and (min-height:501px){
+  .top .bar{max-width:1240px;flex-wrap:nowrap;gap:12px}
+  .who{flex:0 1 auto}
+  .steps{flex-wrap:nowrap;flex:0 0 auto}
+  .live-stat{flex:0 0 auto}
+  .tr-end{flex-wrap:nowrap;flex:0 0 auto}
+  .btn.end-btn{white-space:nowrap}
+}
+/* narrower laptop: shrink slightly so it stays on one row (never shorten the wording) */
+@media (min-width:561px) and (max-width:1180px) and (min-height:501px){
+  .top .bar{gap:8px;padding-block:8px}
+  .who{font-size:.9rem}
+  .live-stat{font-size:.76rem;padding:3px 8px}
+  .steps{gap:4px}
+  .step{width:28px;height:28px;font-size:.8rem}
+  .timer{font-size:.85rem}
+  .tr-end{gap:8px}
+  .btn.end-btn{font-size:.8rem;padding:6px 10px;min-height:36px}
+}
+/* phone turned sideways: two compact rows */
+@media (max-height:500px) and (min-width:561px){
+  .top .bar{flex-wrap:wrap;row-gap:4px;padding-block:5px;gap:8px}
+  .steps{flex-wrap:nowrap}
+  .step{width:32px;height:32px}
+  .tr-end{flex-basis:100%;justify-content:flex-end;gap:10px}
+  .btn.end-btn{font-size:.78rem;padding:4px 10px;min-height:34px}
+  .timer{font-size:.85rem}
+}
+/* phone held upright: two compact rows; row 1 name, short status, circles; row 2 timer and End */
+@media (max-width:560px){
+  .top .bar{flex-wrap:wrap;gap:6px;row-gap:4px;padding-block:6px}
+  .who{flex:1 1 0;min-width:0;font-size:.88rem}
+  .live-stat{flex:0 0 auto;font-size:.72rem;padding:2px 7px;max-width:none}
+  .live-stat .ls-short{display:inline}
+  .live-stat .ls-long{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .steps{flex:0 0 auto;flex-wrap:nowrap;gap:4px}
+  .step{width:28px;height:28px;font-size:.8rem}
+  .tr-end{flex-basis:100%;width:auto;justify-content:space-between;gap:8px}
+  .timer{font-size:.82rem}
+  .btn.end-btn{font-size:.76rem;padding:4px 10px;min-height:34px}
+}
+/* upright phone: a long name wraps rather than being cut short */
+@media (max-width:560px){.who{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.25}}
+/* 8 part circles: on a phone (upright or sideways) row 1 is name and circles; row 2 is the send status, timer and End my task */
+@media (max-width:560px), (max-height:500px) and (min-width:561px){
+  .who{order:1}
+  .steps{order:2}
+  .top .bar::after{content:"";order:2;flex-basis:100%;height:0}
+  .live-stat{order:3;max-width:none}
+  .tr-end{order:4;flex:1 1 auto;flex-basis:auto;width:auto;justify-content:flex-end;gap:8px}
+}
+@media (max-width:560px){
+  .steps{gap:3px}
+  .step{width:26px;height:26px;font-size:.75rem}
+  .live-stat{font-size:.7rem;padding:2px 6px}
+  .tr-end{gap:6px}
+  .timer{font-size:.76rem}
+  .btn.end-btn{font-size:.72rem;padding:4px 8px}
+}
+/* very narrow phones: the End button's wording wraps onto two lines rather than being shortened */
+@media (max-width:400px){
+  .btn.end-btn{white-space:normal;max-width:150px;line-height:1.15;text-align:center}
+}
+
+</style>
+</head>
+<body>
+
+<header class="top" id="top" hidden>
+  <div class="bar">
+    <div class="who" id="who"></div>
+    <span class="live-stat" id="liveStat" role="status"></span>
+    <nav class="steps" id="steps" aria-label="Parts"></nav>
+    <div class="tr-end">
+      <div class="timer" id="timer" aria-live="off">0:00</div>
+      <button class="btn end-btn" id="endBtn" type="button" hidden>End my task, and send my scores</button>
+    </div>
+  </div>
+  <div class="end-confirm" id="endConfirm" role="alertdialog" aria-labelledby="endQ" hidden>
+    <p id="endQ"><strong>Are you sure? You can't go back.</strong></p>
+    <div class="end-btns"><button class="btn" id="endNo" type="button">Keep going</button><button class="btn primary" id="endYes" type="button">Yes</button></div>
+  </div>
+</header>
+
+<main class="wrap" id="app" hidden>
+  <!-- START -->
+  <section id="s-start" class="screen">
+    <div class="hero">
+      <h1>Probability Unit Review</h1>
+      <p class="muted">About 40 minutes. There are eight parts, one for each topic in the unit. At the end of each part, press <b>Check answers</b> and read the feedback before you move on.</p>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>Your details</h2><p class="muted">Type your name so your teacher gets your results. If someone in your class has the same first name, add the first letter of your surname (e.g. Ava R).</p></div>
+      <form class="form" id="nameForm" autocomplete="off">
+        <div class="field"><label for="fn">First name</label><input id="fn" required maxlength="40"></div>
+        <div class="class-tag" id="classTag" hidden>Class: <span id="classShow"></span></div>
+        <div class="field" id="classField" hidden><label for="cl">Class</label><input id="cl" maxlength="20" placeholder="Year.Class (e.g. 8.1)"></div>
+      </form>
+      <ul class="parts-list" id="partsList"></ul>
+      <div class="key"><b>Key reminders</b>
+        <ul>
+          <li><span class="sn">P(event)</span> = number of favourable outcomes ÷ total number of outcomes.</li>
+          <li><b>and</b> = both happen. <b>or</b> (inclusive) = A, or B, or both. <b>Exclusive or</b> = A or B but not both. <b>at least 3</b> = 3 or more.</li>
+          <li><span class="sn">P(not A) = 1 − P(A)</span> &nbsp; and &nbsp; <span class="sn">P(A or B) = P(A) + P(B) − P(A and B)</span>.</li>
+          <li>Relative frequency = times the event happened ÷ number of trials. Expected number = probability × number of trials.</li>
+          <li>In a Venn diagram, fill in the overlap first. Mutually exclusive events cannot happen together.</li>
+        </ul></div>
+      <div class="key"><b>Simplify your fractions.</b> When an answer can be simplified, there is a second box. Write your answer in the first box, then write it in simplest form in the second box. Example: <b>6/8</b> = <b>3/4</b>. Type a fraction as top number / bottom number, e.g. <b>3/4</b>.</div>
+      <p class="t-warn" id="doneMsg" role="alert" hidden>You have already submitted this task on this device. If you need another go, ask your teacher.</p>
+      <div class="nav"><span></span><button class="btn primary" id="startBtn" disabled>Start the task</button></div>
+    </div>
+  </section>
+
+  <!-- PART 1 -->
+  <section id="s-1" class="screen" hidden><div class="panel">
+    <div class="panel-head"><span class="eyebrow">Part 1 of 8</span><h2>Probability and the language of chance</h2></div>
+    <div class="q" id="q1a">
+      <div class="q-top"><span class="q-num">1</span><span>A bag has 3 red, 7 blue and 2 yellow counters. One counter is drawn at random. Find each probability.</span><span class="q-mark"></span></div>
+      <div class="key">How to type a fraction: top number, then a slash <b>/</b>, then the bottom number.<br>
+        Example: 4 counters out of 12 → type <span class="ex"><code>4/12</code></span> in the first box and <span class="ex"><code>1/3</code></span> in the simplified box. Some answers can't be simplified, so they only have one box.</div>
+      <div class="prob-list" id="p1a"></div>
+    </div>
+    <div class="q" id="q1b">
+      <div class="q-top"><span class="q-num">2</span><span>A fair six-sided die is rolled. Find each probability.</span><span class="q-mark"></span></div>
+      <div class="prob-list" id="p1b"></div>
+    </div>
+    <div class="q" id="q1c">
+      <div class="q-top"><span class="q-num">3</span><span>Convert each probability.</span><span class="q-mark"></span></div>
+      <div class="prob-list" id="p1c"></div>
+    </div>
+    <div class="q" id="q1d">
+      <div class="q-top"><span class="q-num">4</span><span>Drag a word onto each event. Two words are not needed.</span><span class="q-mark"></span></div>
+      <p class="tip">On a tablet you can also tap a word, then tap the box under an event.</p>
+      <div class="tray" id="tray1d"></div>
+      <div class="match-grid" id="grid1d"></div>
+    </div>
+    <div class="q" id="q1e">
+      <div class="q-top"><span class="q-num">5</span><span>A spinner has 10 equal sections: <b>4 green</b>, <b>5 purple</b> and <b>1 orange</b>. The spinner is spun once. Work through the steps to find <span class="sn">P(purple)</span>.</span><span class="q-mark"></span></div>
+      <div class="prob-list" id="p1e"></div>
+    </div>
+    <div class="part-result" id="res-1" hidden></div>
+  </div></section>
+
+  <!-- PART 2 -->
+  <section id="s-2" class="screen" hidden><div class="panel">
+    <div class="panel-head"><span class="eyebrow">Part 2 of 8</span><h2>Sample spaces: lists and tree diagrams</h2></div>
+    <div class="q" id="q2a">
+      <div class="q-top"><span class="q-num">6</span><span>A coin is tossed (H or T), then a spinner with sections 1, 2 and 3 is spun.</span><span class="q-mark"></span></div>
+      <p class="step-lbl">Step 1: Write the outcome at the end of each branch, for example H1.</p>
+      <div id="tree2a"></div>
+      <p class="step-lbl">Step 2: Use your tree diagram.</p>
+      <div class="prob-list" id="p2a"></div>
+    </div>
+    <div class="q" id="q2b">
+      <div class="q-top"><span class="q-num">7</span><span>A letter is chosen (A, B or C), then a digit is chosen (1, 2, 3 or 4). Each choice is random.</span><span class="q-mark"></span></div>
+      <div class="prob-list" id="p2b"></div>
+    </div>
+    <div class="q" id="q2c">
+      <div class="q-top"><span class="q-num">8</span><span>A coin is tossed and a die is rolled. Sam lists the sample space as: <b>H1, H2, H3, H4, H5, H6, T1, T2, T3</b></span><span class="q-mark"></span></div>
+      <div id="p2c"></div>
+    </div>
+    <div class="part-result" id="res-2" hidden></div>
+  </div></section>
+
+  <!-- PART 3 -->
+  <section id="s-3" class="screen" hidden><div class="panel">
+    <div class="panel-head"><span class="eyebrow">Part 3 of 8</span><h2>Sample spaces: tables and arrays</h2></div>
+    <div class="q" id="q3a">
+      <div class="q-top"><span class="q-num">9</span><span>Two fair spinners, each with sections 1, 2, 3 and 4, are spun. The two numbers are <b>added</b>. Complete the array.</span><span class="q-mark"></span></div>
+      <div class="tw-wrap" id="tw3a"></div>
+      <div id="fb3a"></div>
+    </div>
+    <div class="q" id="q3b">
+      <div class="q-top"><span class="q-num">10</span><span>Use your array to find each probability.</span><span class="q-mark"></span></div>
+      <p class="tip">Count every cell. The same sum can appear in more than one cell.</p>
+      <div class="prob-list" id="p3b"></div>
+    </div>
+    <div class="part-result" id="res-3" hidden></div>
+  </div></section>
+
+  <!-- PART 4 -->
+  <section id="s-4" class="screen" hidden><div class="panel">
+    <div class="panel-head"><span class="eyebrow">Part 4 of 8</span><h2>And, or, not, at least</h2></div>
+    <div class="q" id="q4a">
+      <div class="q-top"><span class="q-num">11</span><span>A card is drawn at random from 12 cards numbered 1 to 12.</span><span class="q-mark"></span></div>
+      <div class="ctx"><span class="sn">A</span> = an even number &nbsp; · &nbsp; <span class="sn">B</span> = a multiple of 3 &nbsp; · &nbsp; <span class="sn">C</span> = at least 9</div>
+      <p class="step-lbl">Step 1: Tap every card that is A or B (inclusive: A, or B, or both).</p>
+      <div id="t4a1"></div>
+      <div class="prob-list" id="p4a1"></div>
+      <p class="step-lbl">Step 2: Tap every card that is A or C, but not both (exclusive).</p>
+      <div id="t4a2"></div>
+      <div class="prob-list" id="p4a2"></div>
+    </div>
+    <div class="q" id="q4b">
+      <div class="q-top"><span class="q-num">12</span><span>Use the same 12 cards. Find each probability.</span><span class="q-mark"></span></div>
+      <div class="prob-list" id="p4b"></div>
+    </div>
+    <div class="q" id="q4c">
+      <div class="q-top"><span class="q-num">13</span><span>Use the rules to find <span class="sn">P(A or B)</span>. Write your answers as decimals.</span><span class="q-mark"></span></div>
+      <div class="ctx">(a) <span class="sn">P(A) = 0.45</span>, <span class="sn">P(B) = 0.3</span> and <span class="sn">P(A and B) = 0.15</span></div>
+      <div class="prob-list" id="p4c1"></div>
+      <div class="ctx">(b) A and B are mutually exclusive. <span class="sn">P(A) = 0.25</span> and <span class="sn">P(B) = 0.4</span></div>
+      <div class="prob-list" id="p4c2"></div>
+    </div>
+    <div class="part-result" id="res-4" hidden></div>
+  </div></section>
+
+  <!-- PART 5 -->
+  <section id="s-5" class="screen" hidden><div class="panel">
+    <div class="panel-head"><span class="eyebrow">Part 5 of 8</span><h2>Complementary events</h2></div>
+    <div class="key"><span class="sn">P(A) + P(not A) = 1</span>, so <span class="sn">P(not A) = 1 − P(A)</span>. All the probabilities in a sample space add to 1.</div>
+    <div class="q" id="q5a">
+      <div class="q-top"><span class="q-num">14</span><span>Find the missing probability. Give your answer in the same form as the question.</span><span class="q-mark"></span></div>
+      <div class="prob-list" id="p5a"></div>
+    </div>
+    <div class="q" id="q5b">
+      <div class="q-top"><span class="q-num">15</span><span>A school raffle has 250 tickets. Ava buys 10 of them.</span><span class="q-mark"></span></div>
+      <div class="prob-list" id="p5b"></div>
+    </div>
+    <div class="q" id="q5c">
+      <div class="q-top"><span class="q-num">16</span><span>A bag has 60 counters that are red, blue or green. <span class="sn">P(red) = 1/3</span> and <span class="sn">P(blue) = 1/4</span>.</span><span class="q-mark"></span></div>
+      <div class="prob-list" id="p5c"></div>
+    </div>
+    <div class="q" id="q5d">
+      <div class="q-top"><span class="q-num">17</span><span>Answer each question.</span><span class="q-mark"></span></div>
+      <div class="prob-list" id="p5d"></div>
+      <div id="s5d"></div>
+    </div>
+    <div class="part-result" id="res-5" hidden></div>
+  </div></section>
+
+  <!-- PART 6 -->
+  <section id="s-6" class="screen" hidden><div class="panel">
+    <div class="panel-head"><span class="eyebrow">Part 6 of 8</span><h2>Chance experiments and simulations</h2></div>
+    <div class="q" id="q6a">
+      <div class="q-top"><span class="q-num">18</span><span>A spinner with 4 equal sections is spun 120 times.</span><span class="q-mark"></span></div>
+      <div class="tw-wrap"><table class="tw"><tr><th>Colour</th><th>Red</th><th>Green</th><th>Blue</th><th>Yellow</th></tr><tr><th>Frequency</th><td>35</td><td>26</td><td>31</td><td>28</td></tr></table></div>
+      <div class="prob-list" id="p6a"></div>
+      <div id="s6a"></div>
+    </div>
+    <div class="q" id="q6b">
+      <div class="q-top"><span class="q-num">19</span><span>A coin is tossed many times. Complete the relative frequency row (as decimals).</span><span class="q-mark"></span></div>
+      <div class="tw-wrap" id="tw6b"></div>
+      <div id="fb6b"></div>
+      <div id="s6b"></div>
+    </div>
+    <div class="q" id="q6c">
+      <div class="q-top"><span class="q-num">20</span><span>Jai wants to use a six-sided die to simulate a fair spinner with 3 equal sections: red, green and blue.</span><span class="q-mark"></span></div>
+      <div id="s6c"></div>
+    </div>
+    <div class="part-result" id="res-6" hidden></div>
+  </div></section>
+
+  <!-- PART 7 -->
+  <section id="s-7" class="screen" hidden><div class="panel">
+    <div class="panel-head"><span class="eyebrow">Part 7 of 8</span><h2>Two-way tables</h2></div>
+    <div class="q" id="q7a">
+      <div class="q-top"><span class="q-num">21</span><span>80 students were asked where they get their lunch. Complete the two-way table.</span><span class="q-mark"></span></div>
+      <p class="tip">Add or subtract along a row or down a column to find each missing number.</p>
+      <div class="tw-wrap" id="tw7a"></div>
+      <div id="fb7a"></div>
+    </div>
+    <div class="q" id="q7d">
+      <div class="q-top"><span class="q-num">22</span><span>One of the 80 students is chosen at random. Use your table and work through the steps to find <span class="sn">P(Year 8 or packed lunch)</span>.</span><span class="q-mark"></span></div>
+      <p class="tip">Inclusive or: a student who is in Year 8 <b>and</b> has a packed lunch is only counted once.</p>
+      <div class="prob-list" id="p7d"></div>
+    </div>
+    <div class="q" id="q7b">
+      <div class="q-top"><span class="q-num">23</span><span>One of the 80 students is chosen at random. Use your table.</span><span class="q-mark"></span></div>
+      <div class="prob-list" id="p7b"></div>
+    </div>
+    <div class="q" id="q7c">
+      <div class="q-top"><span class="q-num">24</span><span>The school has 480 students. Use your table to make a prediction.</span><span class="q-mark"></span></div>
+      <div class="prob-list" id="p7c"></div>
+    </div>
+    <div class="part-result" id="res-7" hidden></div>
+  </div></section>
+
+  <!-- PART 8 -->
+  <section id="s-8" class="screen" hidden><div class="panel">
+    <div class="panel-head"><span class="eyebrow">Part 8 of 8</span><h2>Venn diagrams and mutually exclusive events</h2></div>
+    <div class="q" id="q8a">
+      <div class="q-top"><span class="q-num">25</span><span>In a group of <b>45</b> people, <b>24</b> like soccer, <b>19</b> like tennis and <b>8</b> like both. Write the number of people in each region.</span><span class="q-mark"></span></div>
+      <p class="tip">Start with the overlap. Check that your four numbers add to 45.</p>
+      <div id="v8a" style="display:grid;gap:10px"></div>
+    </div>
+    <div class="q" id="q8b">
+      <div class="q-top"><span class="q-num">26</span><span>One of the 45 people is chosen at random. Find each probability.</span><span class="q-mark"></span></div>
+      <div class="prob-list" id="p8b"></div>
+    </div>
+    <div class="q" id="q8f">
+      <div class="q-top"><span class="q-num">27</span><span>In a class of <b>30</b> students, <b>18</b> play an instrument, <b>12</b> sing and <b>5</b> do both. One student is chosen at random. Work through the steps to find <span class="sn">P(neither)</span>.</span><span class="q-mark"></span></div>
+      <p class="tip">Picture a Venn diagram with circles for Instrument and Sing. Start with the overlap.</p>
+      <div class="prob-list" id="p8f"></div>
+    </div>
+    <div class="q" id="q8c">
+      <div class="q-top"><span class="q-num">28</span><span>A card is drawn from cards numbered 1 to 10. Drag every number into the correct region.</span><span class="q-mark"></span></div>
+      <div class="drag-row"><div id="nv8c"></div><div style="display:grid;gap:8px;min-width:0"><div class="tray" id="tray8c"></div><p class="tip">Numbers in neither group go outside both circles, inside the rectangle. You can also tap a number, then tap a region.</p></div></div>
+      <div id="fb8c"></div>
+      <div class="prob-list" id="p8c"></div>
+    </div>
+    <div class="q" id="q8d">
+      <div class="q-top"><span class="q-num">29</span><span>A card is drawn from cards numbered 1 to 10. Are these events mutually exclusive?</span><span class="q-mark"></span></div>
+      <div id="s8d" style="display:grid;gap:12px"></div>
+    </div>
+    <div class="q" id="q8e">
+      <div class="q-top"><span class="q-num">30</span><span>A and B are mutually exclusive. <span class="sn">P(A) = 0.3</span> and <span class="sn">P(B) = 0.45</span>. Write your answers as decimals.</span><span class="q-mark"></span></div>
+      <div class="prob-list" id="p8e"></div>
+    </div>
+    <div class="part-result" id="res-8" hidden></div>
+  </div></section>
+
+  <!-- SUBMIT -->
+  <section id="s-review" class="screen" hidden>
+    <div class="panel">
+      <div class="panel-head"><span class="eyebrow" id="revEyebrow">All parts checked</span><h2 id="revTitle">Ready to submit</h2>
+        <p class="muted" id="revSub">Here are your scores. Press Submit to send them to your teacher.</p></div>
+      <div class="scores-wrap"><table class="scores" id="scoreTable"></table></div>
+      <div class="save" id="saveStatus" role="status" hidden></div>
+      <div class="nav"><button class="btn" id="revBack">Back to Part 8</button><span style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn primary" id="submitBtn">Submit</button></span></div>
+    </div>
+  </section>
+
+  <div class="nav" id="partNav" hidden style="margin-top:16px">
+    <button class="btn" id="prevBtn">Back</button>
+    <span style="display:flex;gap:12px;flex-wrap:wrap">
+      <button class="btn check" id="checkBtn">Check answers</button>
+      <button class="btn primary" id="nextBtn">Next part</button>
+    </span>
+    <span class="nav-hint" id="navHint" aria-live="polite"></span>
+  </div>
+</main>
+
+<!-- ================= TEACHER SCREEN ================= -->
+<main class="wrap" id="teacher" hidden>
+  <section id="t-setup">
+    <div class="hero">
+      <h1>Probability Unit Review</h1>
+      <p class="muted">Teacher screen. Start a class (or open a saved one), share the student link, and watch results arrive live on this screen.</p>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>Start a class</h2><p class="muted">Type your class, then press Start.</p></div>
+      <form class="form" id="tForm" autocomplete="off">
+        <div class="field"><label for="tcl">Class</label><input id="tcl" maxlength="20" placeholder="Year.Class (e.g. 9.1)"></div>
+      </form>
+      <p class="muted">Results stay on this laptop until you press <strong>Clear</strong>, or for 14 days after you start the class.<br>Results pass through Firebase and are deleted as soon as they arrive.</p>
+      <p class="muted" id="expiredMsg" role="status" hidden></p>
+      <div class="nav"><span></span><button class="btn primary" id="tStart" disabled>Start</button></div>
+      <div id="tSaved"></div>
+    </div>
+  </section>
+
+  <section id="t-live" hidden style="display:grid;gap:18px">
+    <div class="panel no-print">
+      <div class="nav"><button class="btn" id="tBack" type="button">← All classes</button></div>
+      <div class="panel-head"><span class="eyebrow">Student link</span><h2 id="tLinkTitle">Share this link with your class</h2>
+        <p class="muted">Display this link or paste it into Teams, Connect or OneNote. Keep this tab open during the lesson.</p></div>
+      <div class="link-row">
+        <input id="linkOut" readonly aria-label="Student link">
+        <button class="btn primary" id="copyBtn" type="button">Copy</button>
+        <span class="copy-msg" id="copyMsg" role="status"></span>
+      </div>
+      <p class="t-warn" id="tTaken" role="alert" hidden>This class's link belongs to another browser or laptop, so results can't come here. Open the class in the browser you started it in, or <button class="linkbtn" id="newRoomBtn" type="button">make a new link</button> (students would need the new link).</p>
+      <p class="t-warn" id="tOff" role="status" hidden>Can't reach Firebase (the live results service). Check this laptop is online. Results will arrive once it reconnects.</p>
+      <p class="muted" id="tLeft"></p>
+      <p class="muted">Next lesson, open this class again from your saved classes and share the same link.</p>
+    </div>
+
+    <div class="panel">
+      <div class="print-title" id="printTitle"></div>
+      <div class="res-head no-print">
+        <h2 id="tResTitle">Live results</h2>
+        <span class="counts" id="counts">0 students · 0 finished</span>
+        <span class="conn wait" id="conn" role="status"><span class="dot"></span><span id="connText">Connecting…</span></span>
+      </div>
+      <div class="res-wrap"><table class="res" id="resTable"></table></div>
+      <p class="empty no-print" id="emptyMsg">No students yet. Their names appear here as soon as they press Start.</p>
+      <div class="actions no-print">
+        <button class="btn" id="dlBtn" type="button">Download results</button>
+        <button class="btn" id="printBtn" type="button">Print</button>
+        <button class="btn danger" id="clearBtn" type="button">Clear</button>
+      </div>
+      <div class="confirm no-print" id="clearConfirm" hidden>
+        <span>Clear all results for this class? This cannot be undone. Download them first if you need them.</span>
+        <button class="btn danger solid" id="clearYes" type="button">Yes, clear</button>
+        <button class="btn" id="clearNo" type="button">Cancel</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ---------- Settings ---------- */
+const TASK_SLUG = "yr8-pw1-probability-test-revision";       // also the GitHub repository name
+const TASK_TITLE = "Probability Unit Review";
+const SUGGESTED_MINUTES = 40;
+const PART_NAMES = ["Language of chance", "Lists and tree diagrams", "Tables and arrays", "And, or, not, at least",
+  "Complementary events", "Experiments and simulations", "Two-way tables", "Venn diagrams"];
+const NP = PART_NAMES.length;
+
+/* ---------- Which page: no room code = teacher screen; ?room=… = student page ---------- */
+const params = new URLSearchParams(location.search);
+const ROOM = (params.get("room") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
+const LINK_CLASS = (params.get("class") || "").trim().slice(0, 20);
+const MODE = ROOM ? "student" : "teacher";
+const $ = id => document.getElementById(id);
+
+/* ---------- Saved in this browser only (wrapped so blocked storage never breaks the page) ---------- */
+const store = {
+  get(k) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+// Results are kept in this browser for 14 days after a class is started (or until Clear).
+const DAY_MS = 24 * 60 * 60 * 1000;
+const KEEP_MS = 14 * DAY_MS;
+function purgeExpired() {
+  const gone = [];
+  try {
+    const now = Date.now();
+    Object.keys(localStorage).forEach(k => {
+      if (k.startsWith(TASK_SLUG + ":room:")) {
+        const v = store.get(k);
+        if (!v || typeof v.created !== "number" || now - v.created > KEEP_MS) {
+          localStorage.removeItem(k);
+          if (MODE === "teacher") tFbDel(k.slice((TASK_SLUG + ":room:").length));
+          if (v && v.cls) gone.push(v.cls);
+        }
+      } else if (k.startsWith(TASK_SLUG + ":outbox:") || k.startsWith(TASK_SLUG + ":attempt:")) {
+        const v = store.get(k);
+        if (!v || typeof v.savedAt !== "number" || now - v.savedAt > KEEP_MS) localStorage.removeItem(k);
+      }
+    });
+    const cur = store.get(TASK_SLUG + ":current-room");
+    if (cur && !store.get(TASK_SLUG + ":room:" + cur)) localStorage.removeItem(TASK_SLUG + ":current-room");
+  } catch (e) {}
+  return gone;
+}
+// Live connection: Firebase Realtime Database over plain HTTPS, so results cross the staff and student
+// wireless networks. Students only drop their results in; this laptop reads them, then deletes them.
+const FB = { key: "AIzaSyB6j84RQmvP6kDgtduqy1A6cVq-6mCDUVI", db: "https://dw-maths-live-default-rtdb.asia-southeast1.firebasedatabase.app" };
+const FB_TASK = "y8prob";
+const FB_AUTH = "https://identitytoolkit.googleapis.com/v1/", FB_TOKEN = "https://securetoken.googleapis.com/v1/";
+function fbUrl(p, tok) { return FB.db + "/" + FB_TASK + "/" + p + ".json" + (tok ? "?auth=" + encodeURIComponent(tok) : ""); }
+async function fbReq(method, p, body, tok) {
+  const o = { method, cache: "no-store" }; if (body !== undefined) o.body = JSON.stringify(body);
+  const r = await fetch(fbUrl(p, tok), o);
+  if (!r.ok) { const e = new Error("fb " + r.status); e.status = r.status; throw e; }
+  return r.json();
+}
+function fbMsg(d) { const p = JSON.stringify(d); return p.length < 5900 ? { p, t: Date.now() } : null; }
+const ID_ABC = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // no 0/O, 1/I/L
+function randCode(n) {
+  const r = new Uint32Array(n); let s = "";
+  try { crypto.getRandomValues(r); } catch (e) { for (let i = 0; i < n; i++) r[i] = Math.floor(Math.random() * 1e9); }
+  for (let i = 0; i < n; i++) s += ID_ABC[r[i] % ID_ABC.length];
+  return s;
+}
+
+/* =====================================================================
+   TEACHER SCREEN
+   Each class is saved in this browser for 14 days (or until Clear), with its own link.
+   ===================================================================== */
+const CUR_KEY = TASK_SLUG + ":current-room";
+const roomKey = r => TASK_SLUG + ":room:" + r;
+const T_AUTH = TASK_SLUG + ":fb-auth", T_DEL = TASK_SLUG + ":fb-delete";
+let TS = null;                 // { room, cls, created, rows: { key: row } }
+let tRetry = 0, tTimer = null, tES = null, tTok = null, tTokExp = 0;
+
+function newRoomCode() { return randCode(6); }
+function saveTS() { if (!TS) return; store.set(roomKey(TS.room), TS); store.set(CUR_KEY, TS.room); }
+const nameKey = n => String(n || "").trim().replace(/\s+/g, " ").toLowerCase();
+const pctNum = v => (typeof v === "number" ? Math.round(v * 100) : null);
+const band = p => (p === null ? "" : p >= 76 ? "g" : p >= 50 ? "o" : "r");
+const timeStr = ms => { try { return new Date(ms).toLocaleTimeString("en-AU", { hour: "numeric", minute: "2-digit" }); } catch (e) { return ""; } };
+const dateStr = ms => { const d = new Date(ms); return String(d.getDate()).padStart(2, "0") + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + d.getFullYear(); };
+const dayStr = ms => { try { return new Date(ms).toLocaleDateString("en-AU", { weekday: "short", day: "numeric", month: "short" }); } catch (e) { return ""; } };
+const daysLeft = v => Math.max(0, Math.ceil((v.created + KEEP_MS - Date.now()) / DAY_MS));
+const leftTxt = v => { const d = daysLeft(v); return d <= 1 ? "Removed within a day" : "Removed in " + d + " days"; };
+
+function studentLink() {
+  const base = (location.origin && location.origin !== "null" ? location.origin + location.pathname : location.href.split(/[?#]/)[0]);
+  return base + "?room=" + TS.room + "&class=" + encodeURIComponent(TS.cls);
+}
+function savedClasses() {
+  const out = [];
+  try { Object.keys(localStorage).forEach(k => { if (k.startsWith(TASK_SLUG + ":room:")) { const v = store.get(k); if (v && v.room && v.rows) out.push(v); } }); } catch (e) {}
+  return out.sort((a, b) => b.created - a.created);
+}
+function goneNote(gone) {
+  if (!gone.length) return;
+  const m = $("expiredMsg");
+  m.textContent = (gone.length === 1 ? "Class " + gone[0] + "'s results were" : "Classes " + gone.join(", ") + "' results were") + " removed automatically after 14 days.";
+  m.hidden = false;
+}
+
+function teacherInit() {
+  $("teacher").hidden = false;
+  goneNote(purgeExpired());
+  tFbDelRun();
+  setInterval(() => {
+    const gone = purgeExpired();
+    if (TS && !store.get(roomKey(TS.room))) { tStop(); TS = null; store.del(CUR_KEY); showSetup(); }
+    goneNote(gone); tFbDelRun();
+    if (TS) $("tLeft").textContent = leftTxt(TS) + " (14 days after it was started). Download results to keep a copy.";
+    else listSaved();
+  }, 60 * 1000);
+  const cur = store.get(CUR_KEY);
+  const saved = cur ? store.get(roomKey(cur)) : null;
+  if (saved && saved.room && saved.rows) { TS = saved; showLive(); } else showSetup();
+}
+function showSetup() {
+  $("t-setup").hidden = false; $("t-live").hidden = true;
+  $("tcl").value = ""; $("tStart").disabled = true;
+  listSaved();
+}
+function listSaved() {
+  const box = $("tSaved"), list = savedClasses();
+  box.replaceChildren();
+  if (!list.length) return;
+  box.appendChild(el("h2", { text: "Your saved classes" }));
+  const wrap = el("div", { class: "saved-list" });
+  list.forEach(v => {
+    const rows = Object.values(v.rows || {});
+    const nFin = rows.filter(r => r.finished).length;
+    const b = el("button", { type: "button", class: "saved-btn" }, [
+      el("b", { text: "Class " + v.cls }),
+      el("span", { text: rows.length + (rows.length === 1 ? " student" : " students") + " · " + nFin + " finished" }),
+      el("span", { class: "muted", text: "Started " + dayStr(v.created) + " · " + leftTxt(v) })]);
+    b.addEventListener("click", () => { TS = store.get(roomKey(v.room)) || v; $("expiredMsg").hidden = true; saveTS(); showLive(); });
+    wrap.appendChild(b);
+  });
+  box.appendChild(wrap);
+}
+$("tcl").addEventListener("input", () => $("tStart").disabled = !$("tcl").value.trim());
+$("tForm").addEventListener("submit", e => { e.preventDefault(); if ($("tcl").value.trim()) $("tStart").click(); });
+$("tStart").addEventListener("click", () => {
+  const cls = $("tcl").value.trim().slice(0, 20);
+  if (!cls) return;
+  TS = { room: newRoomCode(), cls, created: Date.now(), rows: {} };
+  $("expiredMsg").hidden = true;
+  saveTS(); showLive();
+});
+function showLive() {
+  $("t-setup").hidden = true; $("t-live").hidden = false;
+  $("linkOut").value = studentLink();
+  $("tLinkTitle").textContent = "Share this link with " + TS.cls;
+  $("tResTitle").textContent = "Live results · " + TS.cls;
+  $("printTitle").textContent = TASK_TITLE + " · " + TS.cls + " · " + new Date().toLocaleDateString("en-AU");
+  $("tLeft").textContent = leftTxt(TS) + " (14 days after it was started). Download results to keep a copy.";
+  $("tTaken").hidden = true; $("tOff").hidden = true;
+  renderTable();
+  tRetry = 0; tListen();
+  window.scrollTo(0, 0);
+}
+$("tBack").addEventListener("click", () => { tStop(); TS = null; store.del(CUR_KEY); showSetup(); window.scrollTo(0, 0); });
+$("copyBtn").addEventListener("click", () => {
+  const txt = $("linkOut").value, done = () => { $("copyMsg").textContent = "Copied"; setTimeout(() => $("copyMsg").textContent = "", 2500); };
+  const fallback = () => { const i = $("linkOut"); i.focus(); i.select(); try { document.execCommand("copy"); done(); } catch (e) { $("copyMsg").textContent = "Select the link and copy it"; } };
+  try { navigator.clipboard.writeText(txt).then(done, fallback); } catch (e) { fallback(); }
+});
+
+function setConn(state, text) {
+  const c = $("conn");
+  c.className = "conn " + ({ live: "live", wait: "wait", bad: "bad" }[state] || "wait");
+  $("connText").textContent = text;
+  $("tOff").hidden = state !== "bad" || !$("tTaken").hidden;
+}
+// This laptop signs in to Firebase anonymously (no account needed), so only it can read and delete its classes' results.
+async function tAuth() {
+  if (tTok && Date.now() < tTokExp - 300000) return tTok;
+  const a = store.get(T_AUTH);
+  if (a && a.rt) {
+    const r = await fetch(FB_TOKEN + "token?key=" + FB.key, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "grant_type=refresh_token&refresh_token=" + encodeURIComponent(a.rt) });
+    if (r.ok) { const j = await r.json(); tTok = j.id_token; tTokExp = Date.now() + (Number(j.expires_in) || 3600) * 1000; if (j.refresh_token && j.refresh_token !== a.rt) { a.rt = j.refresh_token; store.set(T_AUTH, a); } return tTok; }
+    if (r.status >= 500) throw new Error("auth " + r.status);
+  }
+  const r = await fetch(FB_AUTH + "accounts:signUp?key=" + FB.key, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ returnSecureToken: true }) });
+  if (!r.ok) throw new Error("auth " + r.status);
+  const j = await r.json(); store.set(T_AUTH, { rt: j.refreshToken, uid: j.localId });
+  tTok = j.idToken; tTokExp = Date.now() + (Number(j.expiresIn) || 3600) * 1000; return tTok;
+}
+function tStop() { clearTimeout(tTimer); if (tES) { try { tES.close(); } catch (e) {} tES = null; } }
+function tReply(room, dev, x) { const m = fbMsg(x); if (!m) return; tAuth().then(tok => fbReq("POST", room + "/out/" + dev, m, tok)).catch(() => {}); }
+const tSeen = {};
+function tHandle(room, key, msg) {
+  if (!msg || !TS || TS.room !== room || tSeen[key]) return;
+  tSeen[key] = 1;
+  let d = null; try { d = JSON.parse(msg.p); } catch (e) {}
+  const dev = d && typeof d.device === "string" && /^[A-Z2-9]{10}$/.test(d.device) ? d.device : null;
+  if (d && dev) onStudentData({ send: x => tReply(room, dev, x) }, d);
+  tAuth().then(tok => fbReq("DELETE", room + "/in/" + key, undefined, tok)).catch(() => { delete tSeen[key]; });
+}
+function tOnEv(es, room, e) {
+  if (es !== tES) return;
+  let v; try { v = JSON.parse(e.data); } catch (x) { return; }
+  if (!v) return;
+  const parts = String(v.path || "/").split("/").filter(Boolean);
+  if (!parts.length) { if (v.data && typeof v.data === "object") for (const k of Object.keys(v.data)) tHandle(room, k, v.data[k]); }
+  else if (parts.length === 1 && e.type === "put" && v.data && typeof v.data === "object") tHandle(room, parts[0], v.data);
+}
+async function tListen() {
+  tStop(); setConn("wait", "Connecting…");
+  if (!TS) return;
+  const room = TS.room;
+  try {
+    const tok = await tAuth(); if (!TS || TS.room !== room) return;
+    const a = store.get(T_AUTH) || {};
+    try { await fbReq("PUT", room + "/owner", a.uid, tok); }
+    catch (e) { if (e.status === 401 || e.status === 403) { $("tTaken").hidden = false; setConn("bad", "Not connected"); return; } throw e; }
+    if (!TS || TS.room !== room) return;
+    $("tTaken").hidden = true;
+    const es = new EventSource(fbUrl(room + "/in", tok)); tES = es;
+    es.addEventListener("open", () => { if (es !== tES) return; tRetry = 0; setConn("live", "Live: students can join"); });
+    es.addEventListener("put", e => tOnEv(es, room, e)); es.addEventListener("patch", e => tOnEv(es, room, e));
+    const again = d => { if (es !== tES) return; tStop(); setConn("bad", "Not connected. Trying again…"); tTimer = setTimeout(tListen, d); };
+    es.addEventListener("auth_revoked", () => { tTok = null; again(500); });
+    es.addEventListener("cancel", () => { tTok = null; again(3000); });
+    es.onerror = () => again(Math.min(30000, 2000 * Math.pow(2, tRetry++)));
+    tTimer = setTimeout(() => { if (es === tES) { tTok = null; tListen(); } }, Math.max(60000, tTokExp - Date.now() - 360000));
+  } catch (e) {
+    if (!TS || TS.room !== room) return;
+    setConn("bad", "Not connected. Trying again…");
+    tTimer = setTimeout(tListen, Math.min(30000, 2000 * Math.pow(2, tRetry++)));
+  }
+}
+window.addEventListener("online", () => { if (MODE === "teacher" && TS) { tRetry = 0; tListen(); } tFbDelRun(); });
+// Remove a class's data from Firebase (Clear, new link, or the 14-day removal); retried later if this laptop is offline.
+function tFbDel(room) { if (!room) return; const L = store.get(T_DEL) || []; if (L.indexOf(room) < 0) { L.push(room); store.set(T_DEL, L); } tFbDelRun(); }
+async function tFbDelRun() {
+  const L = store.get(T_DEL) || []; if (!L.length) return;
+  let tok; try { tok = await tAuth(); } catch (e) { return; }
+  const drop = room => { const M = (store.get(T_DEL) || []).filter(x => x !== room); if (M.length) store.set(T_DEL, M); else store.del(T_DEL); };
+  for (const room of L.slice()) {
+    try { await fbReq("DELETE", room, undefined, tok); drop(room); }
+    catch (e) { if (e.status === 401 || e.status === 403) drop(room); }
+  }
+}
+
+$("newRoomBtn").addEventListener("click", () => {
+  if (!TS) return;
+  const old = TS.room;
+  TS.room = newRoomCode();
+  store.del(roomKey(old)); tFbDel(old); saveTS();
+  showLive();
+});
+
+function onStudentData(conn, d) {
+  if (!d || d.type !== "progress" || !TS) return;
+  const name = String(d.name || "").trim().replace(/\s+/g, " ").slice(0, 40);
+  if (!name) return;
+  // One row per student: matched by device + name + attempt id (kept if the student reloads mid-task).
+  const dev = String(d.device || d.id || "").replace(/[^a-z0-9]/gi, "").slice(0, 24);
+  const att = String(d.id || "").replace(/[^a-z0-9]/gi, "").slice(0, 24);
+  const key = dev + "|" + nameKey(name) + "|" + att;
+  const now = Date.now();
+  let row = TS.rows[key];
+  if (!row) row = TS.rows[key] = { name, parts: PART_NAMES.map(() => null), overall: null, finished: false, joined: now, submittedAt: null };
+  row.name = name;
+  (Array.isArray(d.parts) ? d.parts : []).slice(0, NP).forEach((v, i) => { if (typeof v === "number" && v >= 0 && v <= 1) row.parts[i] = v; });
+  if (typeof d.overall === "number" && d.overall >= 0 && d.overall <= 1) row.overall = d.overall;
+  if (d.finished && d.endedEarly) row.endedEarly = true;
+  if (d.finished) { row.finished = true; if (!row.submittedAt) row.submittedAt = typeof d.submittedAt === "number" ? d.submittedAt : now; }
+  row.updated = now;
+  saveTS(); renderTable();
+  try { conn.send({ type: "ack", id: d.id, seq: d.seq }); } catch (e) {}
+}
+
+// Sortable columns: 0 Name, 1-8 parts, 9 Overall, 10 Status, 11 Submitted.
+// First click ascending, next click descending, and so on. Blanks always go to the bottom.
+function tryNumbers(rows) {
+  const n = new Map(), by = {};
+  rows.slice().sort((a, b) => a.joined - b.joined).forEach(r => { const k = nameKey(r.name); by[k] = (by[k] || 0) + 1; n.set(r, by[k]); });
+  return n;
+}
+let TRY = new Map();
+const rowLabel = r => r.name;
+function sortKey(r, col) {
+  if (col === 0) return nameKey(r.name);
+  if (col >= 1 && col <= NP) return pctNum(r.parts[col - 1]);
+  if (col === NP + 1) return pctNum(r.overall);
+  if (col === NP + 2) return r.finished ? (r.endedEarly ? 1 : 2) : 0;
+  if (col === NP + 3) return r.submittedAt || null;
+  return null;
+}
+function sortedRows() {
+  const rows = Object.values(TS.rows).sort((a, b) => a.joined - b.joined);
+  TRY = tryNumbers(rows);
+  const s = TS.sort;
+  if (!s || typeof s.col !== "number") return rows;
+  const dir = s.dir === "desc" ? -1 : 1;
+  return rows.map((r, i) => ({ r, i, k: sortKey(r, s.col) })).sort((a, b) => {
+    const an = a.k === null || a.k === undefined, bn = b.k === null || b.k === undefined;
+    if (an || bn) return an && bn ? a.i - b.i : an ? 1 : -1;
+    const c = typeof a.k === "string" ? a.k.localeCompare(b.k) : a.k - b.k;
+    return c ? c * dir : a.i - b.i;
+  }).map(x => x.r);
+}
+function sortBy(col) {
+  const s = TS.sort;
+  TS.sort = { col, dir: s && s.col === col && s.dir === "asc" ? "desc" : "asc" };
+  saveTS(); renderTable();
+  const b = document.querySelector('#resTable th button[data-col="' + col + '"]'); if (b) b.focus();
+}
+function sortTh(label, col, cls) {
+  const s = TS.sort, on = s && s.col === col;
+  const btn = el("button", { type: "button", class: "sortbtn", "data-col": String(col), title: "Sort by " + label }, [
+    el("span", { text: label }), el("span", { class: "arrow" + (on ? " on" : ""), "aria-hidden": "true", text: on ? (s.dir === "desc" ? "▼" : "▲") : "↕" })]);
+  btn.addEventListener("click", () => sortBy(col));
+  const th = el("th", cls ? { class: cls } : {}, [btn]);
+  th.setAttribute("aria-sort", on ? (s.dir === "desc" ? "descending" : "ascending") : "none");
+  return th;
+}
+
+function renderTable() {
+  const t = $("resTable"); t.replaceChildren();
+  const rows = sortedRows();
+  const head = el("tr", {}, [sortTh("Name", 0)]);
+  PART_NAMES.forEach((n, i) => head.appendChild(sortTh((i + 1) + " " + n, i + 1, "pc")));
+  head.append(sortTh("Overall", NP + 1, "pc"), sortTh("Status", NP + 2), sortTh("Submitted", NP + 3));
+  t.appendChild(el("thead", {}, [head]));
+  const body = el("tbody");
+  rows.forEach(r => {
+    const tr = el("tr", {}, [el("td", { class: "name", text: rowLabel(r) })]);
+    const nd = r.finished && r.endedEarly; // ended early: parts never checked are "not done"
+    r.parts.forEach(v => { const p = pctNum(v); tr.appendChild(el("td", { class: "pc " + (p === null && nd ? "nd" : band(p)), text: p === null ? (nd ? "not done" : "") : p + "%" })); });
+    const o = pctNum(r.overall);
+    tr.appendChild(el("td", { class: "pc " + (o === null && nd ? "nd" : band(o)), text: o === null ? (nd ? "not done" : "") : o + "%" }));
+    tr.appendChild(el("td", { class: "status" + (nd ? " ended" : r.finished ? " fin" : ""), text: nd ? "Ended early" : r.finished ? "✓ finished" : "in progress" }));
+    tr.appendChild(el("td", { text: r.submittedAt ? timeStr(r.submittedAt) : "" }));
+    body.appendChild(tr);
+  });
+  t.appendChild(body);
+  // One row per student (two students with the same first name on different devices get separate rows).
+  const nFin = rows.filter(r => r.finished).length;
+  $("counts").textContent = rows.length + (rows.length === 1 ? " student" : " students") + " · " + nFin + " finished";
+  $("emptyMsg").hidden = rows.length > 0;
+}
+
+$("dlBtn").addEventListener("click", () => {
+  const rows = sortedRows();
+  const q = v => '"' + String(v).replace(/"/g, '""') + '"';
+  const header = ["Name", "Class"].concat(PART_NAMES.map((n, i) => "Part " + (i + 1) + " " + n + " (%)"), ["Overall (%)", "Status", "Time submitted"]);
+  const lines = [header.map(q).join(",")];
+  rows.forEach(r => {
+    const nd = r.finished && r.endedEarly;
+    const cells = [r.name, TS.cls].concat(r.parts.map(v => { const p = pctNum(v); return p === null ? (nd ? "not done" : "") : p; }));
+    const o = pctNum(r.overall);
+    cells.push(o === null ? (nd ? "not done" : "") : o, nd ? "Ended early" : r.finished ? "finished" : "in progress", r.submittedAt ? timeStr(r.submittedAt) : "");
+    lines.push(cells.map(q).join(","));
+  });
+  const blob = new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+  const a = el("a", { href: URL.createObjectURL(blob), download: TASK_TITLE + " - " + TS.cls.replace(/[\\/:*?"<>|]/g, "-") + " - " + dateStr(Date.now()) + ".csv" });
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+});
+$("printBtn").addEventListener("click", () => window.print());
+$("clearBtn").addEventListener("click", () => { $("clearConfirm").hidden = false; $("clearYes").focus(); });
+$("clearNo").addEventListener("click", () => { $("clearConfirm").hidden = true; });
+$("clearYes").addEventListener("click", () => { endClass(); });
+function endClass() {
+  $("clearConfirm").hidden = true;
+  tStop();
+  if (TS) { store.del(roomKey(TS.room)); tFbDel(TS.room); }
+  store.del(CUR_KEY); TS = null;
+  showSetup(); window.scrollTo(0, 0);
+}
+
+
+/* =====================================================================
+   STUDENT PAGE (the task)
+   ===================================================================== */
+/* ---------- Helpers ---------- */
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs = {}, kids = []) {
+  const e = tag.startsWith("svg:") ? document.createElementNS(NS, tag.slice(4)) : document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "text") e.textContent = v; else if (k === "html") e.innerHTML = v; else e.setAttribute(k, v);
+  }
+  kids.forEach(k => e.appendChild(k)); return e;
+}
+const strip = s => String(s == null ? "" : s).replace(/<[^>]*>/g, "");
+function fbBox(html, extra) { const d = el("div", { class: "fb", html: '<div><b class="fb-h">Not quite.</b> ' + html + "</div>" }); if (extra) d.appendChild(extra); return d; }
+const gcd = (a, b) => b ? gcd(b, a % b) : a;
+const sameSet = (x, y) => x.length === y.length && x.every(v => y.includes(v));
+
+/* ---------- State ---------- */
+let started = false, submitted = false, endedEarly = false, startTime = 0, endTime = 0, sel = null;
+const checked = {};
+const isLocked = p => submitted || !!checked[p];
+const Q = [];
+function reg(item) { Q.push(item); return item; }
+
+/* ---------- Answer checking (spaces are ignored) ---------- */
+const clean = s => String(s || "").replace(/\s+/g, "").replace("÷", "/").replace(",", ".");
+function parseNum(s) {
+  s = clean(s); if (!s) return null;
+  let m = s.match(/^(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);
+  if (m) return +m[2] === 0 ? null : { v: +m[1] / +m[2], kind: "frac" };
+  if (s.endsWith("%")) { const t = s.slice(0, -1); return /^\d*\.?\d+$/.test(t) ? { v: +t / 100, kind: "pct" } : null; }
+  if (/^\d*\.?\d+$/.test(s)) return { v: +s, kind: "dec" };
+  return null;
+}
+// kind: frac (any equal form) | dec | pct | int | lowest (fraction in lowest terms) | text
+function isRight(o, raw) {
+  const t = o.n / o.d, s = clean(raw);
+  if (!s) return false;
+  if (o.kind === "int") return /^\d+$/.test(s) && +s === t;
+  if (o.kind === "text") return o.accept.some(a => a.toUpperCase() === s.toUpperCase());
+  if (o.kind === "lowest") { const m = s.match(/^(\d+)\/(\d+)$/); return !!m && +m[2] > 0 && gcd(+m[1], +m[2]) === 1 && +m[1] * o.d === +m[2] * o.n; }
+  const p = parseNum(s); if (!p) {
+    return false;
+  }
+  if (o.strict === "dec" && p.kind !== "dec") return false;
+  if (o.kind === "pct") {
+    if (p.kind === "dec" && o.strict === "pct") return Math.abs(p.v / 100 - t) < 1e-9; // "40" for 40%
+    if (o.strict === "pct" && p.kind !== "pct") return false;
+    if (p.kind === "dec" && p.v > 1) return Math.abs(p.v / 100 - t) < 1e-9;
+  }
+  const tol = o.tol != null ? o.tol : (o.kind === "frac" ? 0.006 : 1e-9);
+  return p.kind === "frac" ? Math.abs(p.v - t) < 1e-9 : Math.abs(p.v - t) <= tol + 1e-12;
+}
+
+/* ---------- Typed answer rows. A fraction that can be simplified gets a second box. ---------- */
+function ans(hostId, part, q, o) {
+  const host = $(hostId);
+  const id = "in-" + o.id;
+  const wide = o.kind !== "int";
+  const i = el("input", { class: "box" + (wide ? " frac" : ""), id, autocomplete: "off", spellcheck: "false", inputmode: o.kind === "int" ? "numeric" : "text", placeholder: o.ph || (o.kind === "int" ? "" : "answer"), "aria-label": strip(o.label) });
+  const g = o.kind === "frac" ? gcd(o.n, o.d) : 1;
+  const canSimp = g > 1;
+  const sn = o.n / g, sd = o.d / g;
+  const s = canSimp ? el("input", { class: "box frac", id: id + "-s", autocomplete: "off", spellcheck: "false", placeholder: "simplified", "aria-label": strip(o.label) + " simplified" }) : null;
+  const grp = el("span", { class: "ans-grp" }, [i]);
+  if (o.unit) grp.appendChild(el("span", { text: o.unit }));
+  if (canSimp) grp.append(el("span", { class: "eq", text: "=" }), s);
+  const row = [el("span", { class: o.plain ? "" : "sn", html: o.label + (o.noEq ? "" : " =") }), grp];
+  const wrap = el("div", { class: "prob-item" }, [el("label", { class: "prob", for: id }, row)]);
+  if (o.full) wrap.style.gridColumn = "1 / -1";
+  host.appendChild(wrap);
+  const show = o.show || (o.n + "/" + o.d);
+  const main = reg({
+    part, q, header: o.id, max: 1,
+    mark() { return isRight(o, i.value) ? 1 : 0; },
+    answered() { return i.value.trim() !== ""; },
+    miss() { return i.value.trim() ? [] : [i]; },
+    annotate(score) {
+      i.classList.add(score ? "okc" : "badc");
+      if (!canSimp && !score) wrap.appendChild(fbBox(o.fb + ` So the answer is <b>${show}</b>.`));
+    }
+  });
+  if (!canSimp) return;
+  const so = { kind: "lowest", n: o.n, d: o.d };
+  reg({
+    part, q, header: o.id + "s", max: 1,
+    mark() { return isRight(so, s.value) ? 1 : 0; },
+    answered() { return s.value.trim() !== ""; },
+    miss() { return s.value.trim() ? [] : [s]; },
+    annotate(score) {
+      s.classList.add(score ? "okc" : "badc");
+      const simpText = `To simplify, divide the top and bottom by ${g}: <b>${o.n}/${o.d} = ${sn}/${sd}</b>.`;
+      if (!main.mark()) wrap.appendChild(fbBox(o.fb + ` So the answer is <b>${o.n}/${o.d}</b>.` + (score ? "" : " " + simpText)));
+      else if (!score) wrap.appendChild(fbBox("Your first answer is right. " + simpText));
+    }
+  });
+}
+
+/* ---------- Dropdown ---------- */
+function choose(hostId, part, q, o) {
+  const host = $(hostId);
+  const s = el("select", { class: "dd", id: "dd-" + o.id, "aria-label": strip(o.label) });
+  s.appendChild(el("option", { value: "", text: "Choose an answer…" }));
+  o.options.forEach((t, k) => s.appendChild(el("option", { value: String(k), text: t })));
+  const wrap = el("div", { class: "sel-item" }, [el("label", { for: "dd-" + o.id, html: o.label }), s]);
+  host.appendChild(wrap);
+  reg({
+    part, q, header: o.id, max: 1,
+    mark() { return s.value === String(o.ans) ? 1 : 0; },
+    answered() { return s.value !== ""; },
+    miss() { return s.value ? [] : [s]; },
+    annotate(score) {
+      s.disabled = true; s.classList.add(score ? "okc" : "badc");
+      if (!score) wrap.appendChild(fbBox(`The answer is <b>${o.options[o.ans]}</b> ${o.fb}`));
+    }
+  });
+}
+
+/* ---------- Drag helper (mouse + touch) ---------- */
+function dragify(node, o) {
+  node.addEventListener("pointerdown", e => {
+    if (isLocked(o.part) || (e.pointerType === "mouse" && e.button !== 0)) return;
+    e.preventDefault();
+    const sx = e.clientX, sy = e.clientY; let ghost = null, py = sy, raf = 0;
+    const scroller = () => {
+      const edge = 70; let dy = 0;
+      if (py < edge) dy = -Math.ceil((edge - py) / 5); else if (py > innerHeight - edge) dy = Math.ceil((py - innerHeight + edge) / 5);
+      if (dy) window.scrollBy(0, dy);
+      raf = requestAnimationFrame(scroller);
+    };
+    const move = ev => {
+      py = ev.clientY;
+      if (!ghost && Math.hypot(ev.clientX - sx, ev.clientY - sy) > 6) { ghost = o.ghost(); ghost.classList.add("ghost"); document.body.appendChild(ghost); clearSel(); raf = requestAnimationFrame(scroller); }
+      if (ghost) { ghost.style.left = ev.clientX + "px"; ghost.style.top = ev.clientY + "px"; }
+    };
+    const up = ev => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", up);
+      if (ghost) { ghost.remove(); if (ev.type === "pointerup") o.drop(ev.clientX, ev.clientY, document.elementFromPoint(ev.clientX, ev.clientY)); }
+      else if (ev.type === "pointerup") o.tap();
+    };
+    window.addEventListener("pointermove", move); window.addEventListener("pointerup", up); window.addEventListener("pointercancel", up);
+  });
+  node.addEventListener("keydown", e => { if (!isLocked(o.part) && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); o.tap(); } });
+}
+function clearSel() { if (sel && sel.widget) { const w = sel.widget; sel = null; w.render(); } else sel = null; }
+
+/* ---------- Drag words onto events ---------- */
+function matchCards(o) {
+  const { part, q, cards, targets } = o;
+  const slots = targets.map(() => null);
+  const tray = $(o.tray), grid = $(o.grid);
+  const items = [];
+  let marked = false;
+  const slotEls = targets.map((t, i) => {
+    const s = el("div", { class: "slot", "data-slot": i });
+    const item = el("div", { class: "match-item" }, [el("span", { html: t.html }), s]);
+    grid.appendChild(item); items.push(item);
+    s.addEventListener("click", () => { if (!isLocked(part) && sel && sel.widget === W && slots[i] === null) place(sel.card, i); });
+    return s;
+  });
+  tray.addEventListener("click", e => { if (!isLocked(part) && sel && sel.widget === W && e.target === tray) place(sel.card, null); });
+  function place(ci, si) { const cur = slots.indexOf(ci); if (cur >= 0) slots[cur] = null; if (si !== null) slots[si] = ci; sel = null; render(); }
+  function cardEl(ci) {
+    const b = el("button", { class: "card-w" + (sel && sel.widget === W && sel.card === ci ? " sel" : ""), type: "button", text: cards[ci] });
+    dragify(b, {
+      part,
+      ghost: () => el("button", { class: "card-w", text: cards[ci] }),
+      tap: () => { if (sel && sel.widget === W && sel.card === ci) sel = null; else sel = { widget: W, card: ci }; render(); },
+      drop: (x, y, t) => { const s = t && t.closest && t.closest(".slot"); if (s && grid.contains(s)) place(ci, +s.dataset.slot); else if (t && tray.contains(t)) place(ci, null); }
+    });
+    return b;
+  }
+  function render() {
+    tray.replaceChildren(...cards.map((c, i) => i).filter(i => !slots.includes(i)).map(cardEl));
+    slotEls.forEach((s, i) => { s.replaceChildren(); if (slots[i] !== null) s.appendChild(cardEl(slots[i])); else s.textContent = "Drop a word here"; if (marked) s.classList.add(right(i) ? "okc" : "badc"); });
+  }
+  const W = { render };
+  const right = i => slots[i] !== null && slots[i] === targets[i].ans;
+  render();
+  targets.forEach((t, i) => reg({
+    part, q, header: o.id + i, max: 1,
+    mark() { return right(i) ? 1 : 0; },
+    answered() { return slots[i] !== null; },
+    miss() { return slots[i] === null ? [slotEls[i]] : []; },
+    annotate(score) { marked = true; slotEls[i].classList.add(score ? "okc" : "badc"); if (!score) items[i].appendChild(fbBox(`This event is <b>${cards[t.ans]}</b>: ${t.why}`)); }
+  }));
+  return W;
+}
+
+/* ---------- Tap-to-select number tiles ---------- */
+function tiles(hostId, part, q, o) {
+  const host = $(hostId), chosen = new Set();
+  const box = el("div", { class: "tiles", role: "group", "aria-label": strip(o.label || "number cards") });
+  const btns = o.nums.map(n => {
+    const b = el("button", { class: "tile", type: "button", text: n, "aria-pressed": "false" });
+    b.addEventListener("click", () => { if (isLocked(part)) return; chosen.has(n) ? chosen.delete(n) : chosen.add(n); b.setAttribute("aria-pressed", chosen.has(n)); });
+    box.appendChild(b); return b;
+  });
+  const wrap = el("div", { style: "display:grid;gap:8px" }, [box]);
+  host.appendChild(wrap);
+  reg({
+    part, q, header: o.id, max: 1,
+    mark() { return sameSet([...chosen], o.correct) ? 1 : 0; },
+    answered() { return chosen.size > 0; },
+    miss() { return chosen.size ? [] : [box]; },
+    annotate(score) {
+      btns.forEach((b, k) => { const n = o.nums[k]; if (chosen.has(n) || o.correct.includes(n)) b.classList.add(o.correct.includes(n) === chosen.has(n) ? "okc" : "badc"); });
+      if (!score) wrap.appendChild(fbBox(o.fb + ` The cards are <b>${o.correct.join(", ")}</b>.`));
+    }
+  });
+}
+
+/* ---------- Tables with input cells. cells: number = given, {a:n} = box ---------- */
+function gridTable(host, o) {
+  const t = el("table", { class: "tw" });
+  const hr = el("tr", {}, [el("th", { html: o.corner || "" })]); o.cols.forEach(c => hr.appendChild(el("th", { html: c }))); t.appendChild(hr);
+  const boxes = [];
+  o.rows.forEach((rl, r) => {
+    const tr = el("tr", {}, [el("th", { html: rl })]);
+    o.cells[r].forEach((v, c) => {
+      const td = el("td");
+      if (typeof v === "object" && !o.showAll) {
+        const i = el("input", { class: "box", inputmode: o.dec ? "decimal" : "numeric", autocomplete: "off", "aria-label": `Row ${strip(rl)}, column ${strip(o.cols[c])}` });
+        boxes.push({ i, v: v.a, name: strip(rl) + " / " + strip(o.cols[c]) }); td.appendChild(i);
+      } else td.textContent = typeof v === "object" ? v.a : v;
+      tr.appendChild(td);
+    });
+    t.appendChild(tr);
+  });
+  host.appendChild(t); return boxes;
+}
+function regTable(boxes, part, q, id, fbHost, fbHtml, opts) {
+  boxes.forEach((b, k) => reg({
+    part, q, header: id + k, max: 1,
+    mark() { return isRight(opts.check(b.v), b.i.value) ? 1 : 0; },
+    answered() { return b.i.value.trim() !== ""; },
+    miss() { return b.i.value.trim() ? [] : [b.i]; },
+    annotate(score) {
+      b.i.classList.add(score ? "okc" : "badc");
+      if (k === boxes.length - 1 && boxes.some(x => !isRight(opts.check(x.v), x.i.value))) {
+        const tw = el("div", { class: "tw-wrap" }); gridTable(tw, Object.assign({}, opts.table, { showAll: true }));
+        fbHost.appendChild(fbBox(fbHtml + "<br>The correct table is:", tw));
+      }
+    }
+  }));
+}
+
+/* ---------- Venn diagrams ---------- */
+const AX = 115, BX = 185, CY = 105, R = 62;
+const PATHS = {
+  a: "M150 53.82 A62 62 0 1 0 150 156.18 A62 62 0 0 1 150 53.82 Z",
+  ab: "M150 53.82 A62 62 0 0 1 150 156.18 A62 62 0 0 1 150 53.82 Z",
+  b: "M150 53.82 A62 62 0 1 1 150 156.18 A62 62 0 0 0 150 53.82 Z",
+  o: "M10 10 H290 V190 H10 Z M150 53.82 A62 62 0 1 0 150 156.18 A62 62 0 1 0 150 53.82 Z"
+};
+const REG_ORDER = ["a", "ab", "b", "o"];
+const LABEL_POS = { a: [78, 111], ab: [150, 111], b: [222, 111], o: [266, 180] };
+function regionAt(x, y) {
+  if (x < 10 || x > 290 || y < 10 || y > 190) return null;
+  const inA = (x - AX) ** 2 + (y - CY) ** 2 <= R * R, inB = (x - BX) ** 2 + (y - CY) ** 2 <= R * R;
+  return inA && inB ? "ab" : inA ? "a" : inB ? "b" : "o";
+}
+function vennSVG({ counts = null, clickable = false, names }) {
+  const svg = el("svg:svg", { viewBox: "0 0 300 200", class: "venn" + (clickable ? " clickable" : ""), role: "img", "aria-label": "Venn diagram: " + names.join(" and ") });
+  svg.appendChild(el("svg:rect", { x: 10, y: 10, width: 280, height: 180, class: "bg" }));
+  const regs = {};
+  REG_ORDER.forEach(r => { const p = el("svg:path", { d: PATHS[r], "fill-rule": "evenodd", class: "reg", "data-r": r }); regs[r] = p; svg.appendChild(p); });
+  svg.appendChild(el("svg:rect", { x: 10, y: 10, width: 280, height: 180, class: "frame" }));
+  svg.appendChild(el("svg:circle", { cx: AX, cy: CY, r: R, class: "ring" }));
+  svg.appendChild(el("svg:circle", { cx: BX, cy: CY, r: R, class: "ring" }));
+  svg.appendChild(el("svg:text", { x: 20, y: 32, class: "lbl", text: names[0] }));
+  svg.appendChild(el("svg:text", { x: 282, y: 32, class: "lbl", "text-anchor": "end", text: names[1] }));
+  if (counts) REG_ORDER.forEach(r => svg.appendChild(el("svg:text", { x: LABEL_POS[r][0], y: LABEL_POS[r][1], class: "cnt", text: counts[r] })));
+  svg._regs = regs; return svg;
+}
+function svgPoint(svg, cx, cy) { const pt = svg.createSVGPoint(); pt.x = cx; pt.y = cy; return pt.matrixTransform(svg.getScreenCTM().inverse()); }
+
+const INPUT_POS = { a: [26, 55], ab: [50, 55], b: [74, 55], o: [88, 87] };
+function inputVenn(hostId, part, q, id, correct, names, fbHtml) {
+  const host = $(hostId);
+  const regName = { a: names[0] + " only", ab: "both", b: names[1] + " only", o: "neither" };
+  const wrap = el("div", { class: "venn-in" }); wrap.appendChild(vennSVG({ names }));
+  const ins = {};
+  REG_ORDER.forEach(r => {
+    const i = el("input", { class: "box", id: id + "-" + r, inputmode: "numeric", autocomplete: "off", "aria-label": regName[r] });
+    i.style.left = INPUT_POS[r][0] + "%"; i.style.top = INPUT_POS[r][1] + "%"; i.style.width = "3.1em";
+    ins[r] = i; wrap.appendChild(i);
+  });
+  host.appendChild(wrap);
+  REG_ORDER.forEach((r, k) => reg({
+    part, q, header: id + r, max: 1,
+    mark() { return isRight({ kind: "int", n: correct[r], d: 1 }, ins[r].value) ? 1 : 0; },
+    answered() { return ins[r].value.trim() !== ""; },
+    miss() { return ins[r].value.trim() ? [] : [ins[r]]; },
+    annotate(score) {
+      ins[r].classList.add(score ? "okc" : "badc");
+      if (k === 3 && REG_ORDER.some(x => !isRight({ kind: "int", n: correct[x], d: 1 }, ins[x].value))) host.appendChild(fbBox(fbHtml, vennSVG({ counts: correct, names })));
+    }
+  }));
+}
+
+/* Drag numbers into a Venn diagram */
+const SLOTS = (() => {
+  const out = { a: [], ab: [[138, 105], [162, 105], [150, 80], [150, 130]], b: [], o: [] };
+  for (let y = 22; y <= 180; y += 23) for (let x = 24; x <= 280; x += 23) {
+    const r = regionAt(x, y); if (!r || r === "ab") continue;
+    if (Math.abs(Math.hypot(x - AX, y - CY) - R) < 12 || Math.abs(Math.hypot(x - BX, y - CY) - R) < 12) continue;
+    if (x < 22 || x > 278 || y < 44 || y > 178) continue; // keep clear of the circle names
+    out[r].push([x, y]);
+  }
+  out.a.sort((p, q) => Math.hypot(p[0] - 80, p[1] - 105) - Math.hypot(q[0] - 80, q[1] - 105));
+  out.b.sort((p, q) => Math.hypot(p[0] - 220, p[1] - 105) - Math.hypot(q[0] - 220, q[1] - 105));
+  out.o.sort((p, q) => (q[1] - p[1]) || (Math.abs(q[0] - 150) - Math.abs(p[0] - 150)));
+  return out;
+})();
+function numVenn(o) {
+  const { part, q, nums, correct, names } = o;
+  const regWords = { a: names[0] + " only", ab: "In both circles", b: names[1] + " only", o: "Outside both circles" };
+  const where = {}; nums.forEach(n => where[n] = null);
+  const svg = vennSVG({ clickable: true, names });
+  const layer = el("svg:g"); svg.appendChild(layer);
+  $(o.host).appendChild(svg);
+  const tray = $(o.tray);
+  let showMarks = false;
+  REG_ORDER.forEach(r => svg._regs[r].addEventListener("click", () => { if (!isLocked(part) && sel && sel.widget === W) { where[sel.n] = r; sel = null; render(); } }));
+  tray.addEventListener("click", e => { if (!isLocked(part) && sel && sel.widget === W && e.target === tray) { where[sel.n] = null; sel = null; render(); } });
+  const handlers = n => ({
+    part,
+    tap: () => { if (sel && sel.widget === W && sel.n === n) sel = null; else sel = { widget: W, n }; render(); },
+    drop: (x, y, t) => {
+      if (t && svg.contains(t)) { const p = svgPoint(svg, x, y); const r = regionAt(p.x, p.y); if (r) where[n] = r; }
+      else if (t && (t === tray || tray.contains(t))) where[n] = null;
+      render();
+    },
+    ghost: () => el("button", { class: "num", text: n })
+  });
+  function render() {
+    layer.replaceChildren();
+    REG_ORDER.forEach(r => {
+      nums.filter(n => where[n] === r).forEach((n, i) => {
+        const s = SLOTS[r][i] || [SLOTS[r][0][0] + 6 * (i % 3), SLOTS[r][0][1] + 6];
+        const g = el("svg:g", { class: "chip-g" + (sel && sel.widget === W && sel.n === n ? " sel" : "") + (showMarks ? (correct[r].includes(n) ? " okc" : " badc") : ""), transform: `translate(${s[0]},${s[1]})`, tabindex: "0", role: "button", "aria-label": "Number " + n + ", in " + regWords[r] });
+        g.append(el("svg:circle", { r: 10.5 }), el("svg:text", { y: 4, text: n }));
+        dragify(g, handlers(n)); layer.appendChild(g);
+      });
+    });
+    tray.replaceChildren(...nums.filter(n => where[n] === null).map(n => {
+      const b = el("button", { class: "num" + (sel && sel.widget === W && sel.n === n ? " sel" : ""), type: "button", text: n, "aria-label": "Number " + n });
+      dragify(b, handlers(n)); return b;
+    }));
+  }
+  const W = { render };
+  render();
+  const regOK = r => sameSet(nums.filter(n => where[n] === r), correct[r]);
+  REG_ORDER.forEach((r, k) => reg({
+    part, q, header: o.id + r, max: 1,
+    mark() { return regOK(r) ? 1 : 0; },
+    answered() { return nums.every(n => where[n] !== null); },
+    miss() { return k === 0 && tray.children.length ? [tray] : []; },
+    annotate() {
+      if (k) return;
+      showMarks = true; render();
+      const wrong = REG_ORDER.filter(x => !regOK(x));
+      if (wrong.length) $(o.fb).appendChild(fbBox("Red numbers are in the wrong place.<br>" +
+        wrong.map(x => `<b>${regWords[x]}</b> should be {${correct[x].join(", ")}}: ${o.why[x]}.`).join("<br>")));
+    }
+  }));
+  return W;
+}
+
+/* ---------- Tree diagram with outcome boxes ---------- */
+function treeTyped(hostId, part, q, o) {
+  const host = $(hostId);
+  const W = 440, H = 330;
+  const wrap = el("div", { class: "tree-in" });
+  const svg = el("svg:svg", { viewBox: `0 0 ${W} ${H}`, class: "tree", role: "img", "aria-label": "Tree diagram: coin then spinner" });
+  const root = [24, 180], first = [[150, 106], [150, 254]], firstLbl = ["H", "T"], secLbl = ["1", "2", "3"];
+  const ends = [];
+  svg.appendChild(el("svg:text", { x: 150, y: 14, class: "hdr", text: "Coin" }));
+  svg.appendChild(el("svg:text", { x: 280, y: 14, class: "hdr", text: "Spinner" }));
+  svg.appendChild(el("svg:text", { x: 378, y: 14, class: "hdr", text: "Outcome" }));
+  first.forEach((f, a) => {
+    svg.appendChild(el("svg:line", { x1: root[0], y1: root[1], x2: f[0] - 12, y2: f[1] }));
+    [-46, 0, 46].forEach((dy, b) => {
+      const y = f[1] + dy;
+      svg.appendChild(el("svg:line", { x1: f[0] + 12, y1: f[1], x2: 268, y2: y }));
+      svg.appendChild(el("svg:text", { x: 280, y, text: secLbl[b] }));
+      svg.appendChild(el("svg:line", { x1: 292, y1: y, x2: 336, y2: y, style: "stroke-dasharray:3 3;stroke-width:1.2" }));
+      ends.push([378, y, firstLbl[a] + secLbl[b]]);
+    });
+    svg.appendChild(el("svg:text", { x: f[0], y: f[1], text: firstLbl[a] }));
+  });
+  wrap.appendChild(svg);
+  const ins = ends.map(([x, y, ansText]) => {
+    const i = el("input", { class: "box", autocomplete: "off", spellcheck: "false", "aria-label": "Outcome for branch " + ansText.split("").join(" then ") });
+    i.style.left = (100 * x / W) + "%"; i.style.top = (100 * y / H) + "%";
+    wrap.appendChild(i); return { i, a: ansText };
+  });
+  host.appendChild(wrap);
+  ins.forEach((b, k) => reg({
+    part, q, header: "tree" + k, max: 1,
+    mark() { return clean(b.i.value).toUpperCase() === b.a ? 1 : 0; },
+    answered() { return b.i.value.trim() !== ""; },
+    miss() { return b.i.value.trim() ? [] : [b.i]; },
+    annotate(score) {
+      b.i.classList.add(score ? "okc" : "badc");
+      if (k === ins.length - 1 && ins.some(x => clean(x.i.value).toUpperCase() !== x.a))
+        host.appendChild(fbBox("Follow each path from left to right and write the coin result then the spinner result. The outcomes are <b>H1, H2, H3, T1, T2, T3</b> (2 × 3 = 6 outcomes)."));
+    }
+  }));
+}
+
+/* ================= QUESTIONS ================= */
+
+/* Part 1 */
+ans("p1a", 1, "q1a", { id: "1a", label: "P(blue)", kind: "frac", n: 7, d: 12, fb: "There are 3 + 7 + 2 = 12 counters and 7 are blue." });
+ans("p1a", 1, "q1a", { id: "1b", label: "P(not red)", kind: "frac", n: 9, d: 12, fb: "Not red means blue or yellow: 7 + 2 = 9 counters out of 12." });
+ans("p1a", 1, "q1a", { id: "1c", label: "P(red or yellow)", kind: "frac", n: 5, d: 12, fb: "Red or yellow: 3 + 2 = 5 counters out of 12." });
+ans("p1b", 1, "q1b", { id: "1d", label: "P(an odd number)", kind: "frac", n: 3, d: 6, fb: "The odd numbers are 1, 3 and 5: 3 outcomes out of 6." });
+ans("p1b", 1, "q1b", { id: "1e", label: "P(at least 5)", kind: "frac", n: 2, d: 6, fb: "At least 5 means 5 or more: 5 and 6, so 2 outcomes out of 6." });
+ans("p1c", 1, "q1c", { id: "1f", label: "2/5 as a decimal", kind: "dec", strict: "dec", n: 2, d: 5, show: "0.4", ph: "e.g. 0.5", fb: "2 ÷ 5 = 0.4." });
+ans("p1c", 1, "q1c", { id: "1g", label: "2/5 as a percentage", kind: "pct", strict: "pct", n: 2, d: 5, show: "40%", ph: "e.g. 50%", fb: "0.4 × 100 = 40%." });
+ans("p1c", 1, "q1c", { id: "1h", label: "0.65 as a fraction in simplest form", kind: "lowest", n: 13, d: 20, show: "13/20", fb: "0.65 = 65/100. Divide the top and bottom by 5 to get 13/20." });
+ans("p1c", 1, "q1c", { id: "1i", label: "0.65 as a percentage", kind: "pct", strict: "pct", n: 65, d: 100, show: "65%", ph: "e.g. 50%", fb: "0.65 × 100 = 65%." });
+matchCards({ part: 1, q: "q1d", id: "lang", tray: "tray1d", grid: "grid1d",
+  cards: ["impossible", "unlikely", "even chance", "likely", "certain"],
+  targets: [
+    { html: "Rolling an 8 on a standard six-sided die", ans: 0, why: "a standard die only has the numbers 1 to 6, so P = 0." },
+    { html: "Drawing a red counter from a bag with 4 red and 4 blue counters", ans: 2, why: "4 out of 8 is 1/2." },
+    { html: "Rolling a number less than 6 on a standard die", ans: 3, why: "1, 2, 3, 4 and 5 is 5 out of 6, which is close to 1 but not certain." }] });
+
+/* New stepped question (Part 1) */
+ans("p1e", 1, "q1e", { id: "1j", label: "Step 1: Total number of sections", plain: true, kind: "int", n: 10, d: 1, show: "10", full: true, fb: "Add the sections of each colour: 4 + 5 + 1 = 10 sections." });
+ans("p1e", 1, "q1e", { id: "1k", label: "Step 2: Number of purple sections", plain: true, kind: "int", n: 5, d: 1, show: "5", full: true, fb: "The question says 5 of the sections are purple." });
+ans("p1e", 1, "q1e", { id: "1l", label: "Step 3: P(purple)", kind: "frac", n: 5, d: 10, full: true, fb: "P(purple) = number of purple sections ÷ total number of sections = 5/10." });
+ans("p1e", 1, "q1e", { id: "1m", label: "Step 4: P(purple) as a percentage", kind: "pct", strict: "pct", n: 50, d: 100, show: "50%", ph: "e.g. 25%", full: true, fb: "5/10 = 1/2 = 0.5, and 0.5 × 100 = 50%." });
+
+/* Part 2 */
+treeTyped("tree2a", 2, "q2a");
+ans("p2a", 2, "q2a", { id: "2a", label: "Number of outcomes", plain: true, kind: "int", n: 6, d: 1, fb: "There are 2 coin results × 3 spinner results = 6 outcomes." });
+ans("p2a", 2, "q2a", { id: "2b", label: "P(T and an odd number)", kind: "frac", n: 2, d: 6, fb: "T and an odd number: T1 and T3, so 2 outcomes out of 6." });
+ans("p2b", 2, "q2b", { id: "2c", label: "Number of outcomes", plain: true, kind: "int", n: 12, d: 1, fb: "3 letters × 4 digits = 12 outcomes: A1, A2, A3, A4, B1, … C4." });
+ans("p2b", 2, "q2b", { id: "2d", label: "P(B and 4)", kind: "frac", n: 1, d: 12, fb: "B4 is just 1 outcome out of 12." });
+ans("p2b", 2, "q2b", { id: "2e", label: "P(A and an even digit)", kind: "frac", n: 2, d: 12, fb: "A and an even digit: A2 and A4, so 2 outcomes out of 12." });
+choose("p2c", 2, "q2c", { id: "2f", label: "What mistake did Sam make?", ans: 1,
+  options: ["He should not write the letter first", "He missed T4, T5 and T6, so his list is not complete", "He listed some outcomes twice", "Nothing. There are 9 outcomes."],
+  fb: "A systematic list keeps the coin result fixed and runs through every die number. There should be 2 × 6 = 12 outcomes, so T4, T5 and T6 are missing." });
+
+/* Part 3 */
+const SUMS = [1, 2, 3, 4].map(i => [1, 2, 3, 4].map(j => i + j));
+const blanks3 = [[1, 1], [1, 3], [2, 0], [2, 2], [3, 1], [3, 3]];
+const cells3 = SUMS.map((row, r) => row.map((v, c) => blanks3.some(([a, b]) => a === r && b === c) ? { a: v } : v));
+const T3 = { corner: "Spinner 1 \\ Spinner 2", rows: ["1", "2", "3", "4"], cols: ["1", "2", "3", "4"], cells: cells3 };
+regTable(gridTable($("tw3a"), T3), 3, "q3a", "arr", $("fb3a"), "Add the row number and the column number in each cell. For example, row 3 and column 1 gives 3 + 1 = 4.", { check: v => ({ kind: "int", n: v, d: 1 }), table: T3 });
+ans("p3b", 3, "q3b", { id: "3a", label: "Total number of outcomes", plain: true, kind: "int", n: 16, d: 1, fb: "4 rows × 4 columns = 16 outcomes." });
+ans("p3b", 3, "q3b", { id: "3b", label: "P(sum is 5)", kind: "frac", n: 4, d: 16, fb: "A sum of 5 is in 4 cells: 1+4, 2+3, 3+2 and 4+1. That is 4 out of 16." });
+ans("p3b", 3, "q3b", { id: "3c", label: "P(sum is at least 7)", kind: "frac", n: 3, d: 16, fb: "At least 7 means 7 or 8: 3+4, 4+3 and 4+4. That is 3 out of 16." });
+ans("p3b", 3, "q3b", { id: "3d", label: "P(sum is not 2)", kind: "frac", n: 15, d: 16, fb: "Only one cell (1+1) has a sum of 2, so 16 − 1 = 15 cells are not 2." });
+
+/* Part 4 */
+const N12 = Array.from({ length: 12 }, (_, i) => i + 1);
+tiles("t4a1", 4, "q4a", { id: "4t1", label: "A or B inclusive", nums: N12, correct: [2, 3, 4, 6, 8, 9, 10, 12], fb: "Even: 2, 4, 6, 8, 10, 12. Multiples of 3: 3, 6, 9, 12. Inclusive or means either list, counting 6 and 12 only once." });
+ans("p4a1", 4, "q4a", { id: "4a", label: "P(A or B)", kind: "frac", n: 8, d: 12, fb: "8 cards are even or a multiple of 3: 2, 3, 4, 6, 8, 9, 10, 12." });
+tiles("t4a2", 4, "q4a", { id: "4t2", label: "A or C exclusive", nums: N12, correct: [2, 4, 6, 8, 9, 11], fb: "Even: 2, 4, 6, 8, 10, 12. At least 9: 9, 10, 11, 12. Not both means leave out 10 and 12, which are in both lists." });
+ans("p4a2", 4, "q4a", { id: "4b", label: "P(A or C, but not both)", kind: "frac", n: 6, d: 12, fb: "6 cards are in exactly one of the lists: 2, 4, 6, 8, 9, 11." });
+ans("p4b", 4, "q4b", { id: "4c", label: "P(A and B)", kind: "frac", n: 2, d: 12, fb: "Even and a multiple of 3: 6 and 12, so 2 cards out of 12." });
+ans("p4b", 4, "q4b", { id: "4d", label: "P(not C)", kind: "frac", n: 8, d: 12, fb: "C is 9, 10, 11, 12 (4 cards). Not C is the other 12 − 4 = 8 cards." });
+ans("p4c1", 4, "q4c", { id: "4e1", label: "Step 1: P(A) + P(B)", kind: "dec", n: 75, d: 100, show: "0.75", ph: "decimal", fb: "Add the two probabilities: 0.45 + 0.3 = 0.75." });
+ans("p4c1", 4, "q4c", { id: "4e", label: "Step 2: subtract P(A and B). &nbsp;P(A or B)", kind: "dec", n: 60, d: 100, show: "0.6", ph: "decimal", fb: "The overlap was counted twice, so take it away once: 0.75 − 0.15 = 0.6." });
+ans("p4c2", 4, "q4c", { id: "4f1", label: "Step 1: P(A and B)", kind: "dec", n: 0, d: 1, show: "0", ph: "decimal", fb: "Mutually exclusive events cannot happen together, so P(A and B) = 0." });
+ans("p4c2", 4, "q4c", { id: "4f", label: "Step 2: P(A or B)", kind: "dec", n: 65, d: 100, show: "0.65", ph: "decimal", fb: "There is no overlap to subtract, so just add: 0.25 + 0.4 = 0.65." });
+
+/* Part 5 */
+ans("p5a", 5, "q5a", { id: "5a", label: "P(A) = 0.37, &nbsp;P(not A)", kind: "dec", n: 63, d: 100, show: "0.63", ph: "decimal", fb: "P(not A) = 1 − 0.37 = 0.63." });
+ans("p5a", 5, "q5a", { id: "5b", label: "P(A) = 3/8, &nbsp;P(not A)", kind: "frac", n: 5, d: 8, fb: "P(not A) = 1 − 3/8 = 8/8 − 3/8 = 5/8." });
+ans("p5a", 5, "q5a", { id: "5c", label: "P(not A) = 45%, &nbsp;P(A)", kind: "pct", n: 55, d: 100, show: "55%", ph: "percentage", fb: "P(A) = 100% − 45% = 55%." });
+ans("p5b", 5, "q5b", { id: "5d0", label: "Step 1: Number of tickets Ava does not have", plain: true, kind: "int", n: 240, d: 1, full: true, fb: "250 − 10 = 240 tickets belong to other people." });
+ans("p5b", 5, "q5b", { id: "5d", label: "Step 2: P(Ava wins)", kind: "frac", n: 10, d: 250, fb: "Ava has 10 of the 250 tickets." });
+ans("p5b", 5, "q5b", { id: "5e", label: "Step 3: P(Ava does not win)", kind: "frac", n: 240, d: 250, fb: "Ava does not win if one of the other 240 tickets is drawn: 240/250. Check: 1 − 10/250 = 240/250." });
+ans("p5c", 5, "q5c", { id: "5f", label: "Step 1: P(red) + P(blue)", kind: "frac", n: 7, d: 12, fb: "Use a common denominator of 12: 1/3 + 1/4 = 4/12 + 3/12 = 7/12." });
+ans("p5c", 5, "q5c", { id: "5g", label: "Step 2: P(green)", kind: "frac", n: 5, d: 12, fb: "P(green) = 1 − 7/12 = 5/12." });
+ans("p5c", 5, "q5c", { id: "5h", label: "Step 3: Number of green counters", plain: true, kind: "int", n: 25, d: 1, fb: "5/12 × 60 = 25 green counters." });
+ans("p5d", 5, "q5d", { id: "5i", label: "Two dice are rolled (36 outcomes). 25 outcomes have no sixes. P(at least one six)", kind: "frac", n: 11, d: 36, full: true, fb: "At least one six is the complement of no sixes: 36 − 25 = 11 outcomes, so 1 − 25/36 = 11/36." });
+ans("p5d", 5, "q5d", { id: "5j", label: "A bus is early with probability 0.15 and on time with probability 0.6. Otherwise it is late. P(late)", kind: "dec", n: 25, d: 100, show: "0.25", full: true, ph: "decimal", fb: "Known total: 0.15 + 0.6 = 0.75. P(late) = 1 − 0.75 = 0.25." });
+choose("s5d", 5, "q5d", { id: "5k", label: "Tom says, “P(rain) = 0.6 and P(no rain) = 0.5.” Why must he be wrong?", ans: 2,
+  options: ["P(no rain) must always be smaller than P(rain)", "Probabilities cannot be written as decimals", "Rain and no rain are complementary, so they must add to 1, but 0.6 + 0.5 = 1.1", "0.5 means it is certain not to rain"],
+  fb: "Exactly one of rain or no rain must happen, so the two probabilities add to exactly 1. If P(rain) = 0.6, then P(no rain) = 0.4." });
+
+/* Part 6 */
+ans("p6a", 6, "q6a", { id: "6a0", label: "Step 1: Relative frequency of red as a fraction", kind: "frac", n: 35, d: 120, full: true, fb: "Relative frequency = number of reds ÷ number of spins = 35/120." });
+ans("p6a", 6, "q6a", { id: "6a", label: "Step 2: Write it as a decimal (2 d.p.)", kind: "dec", n: 35, d: 120, tol: 0.006, show: "0.29", full: true, ph: "decimal", fb: "35 ÷ 120 = 0.2916…, which rounds to 0.29." });
+ans("p6a", 6, "q6a", { id: "6b", label: "Step 3: Theoretical P(red) for a fair spinner", kind: "frac", n: 1, d: 4, full: true, fb: "There are 4 equal sections and 1 is red." });
+ans("p6a", 6, "q6a", { id: "6c", label: "Step 4: Expected number of reds in 400 spins of a fair spinner", plain: true, kind: "int", n: 100, d: 1, full: true, fb: "Expected number = probability × trials = 1/4 × 400 = 100." });
+choose("s6a", 6, "q6a", { id: "6d", label: "Red came up 35 times when 30 were expected. Does this prove the spinner is unfair?", ans: 1,
+  options: ["Yes. Red came up more often than it should.", "No. Results vary by chance, and 35 is close to 30. More spins would give a better estimate.", "Yes. The relative frequency must equal 0.25 exactly.", "No. Experiments can never tell us anything about a spinner."],
+  fb: "Results vary from one set of trials to another, so a small difference does not prove anything. With more trials the relative frequency usually gets closer to the theoretical probability." });
+const T6 = { corner: "", rows: ["Number of heads", "Relative frequency"], cols: ["10 tosses", "50 tosses", "200 tosses", "1000 tosses"],
+  cells: [[7, 22, 104, 490], [{ a: 0.7 }, { a: 0.44 }, { a: 0.52 }, { a: 0.49 }]] };
+regTable(gridTable($("tw6b"), Object.assign({ dec: true }, T6)), 6, "q6b", "rf", $("fb6b"), "Relative frequency = number of heads ÷ number of tosses: 7 ÷ 10 = 0.7, 22 ÷ 50 = 0.44, 104 ÷ 200 = 0.52, 490 ÷ 1000 = 0.49.",
+  { check: v => ({ kind: "dec", n: Math.round(v * 100), d: 100 }), table: T6 });
+choose("s6b", 6, "q6b", { id: "6e", label: "What happens to the relative frequency as the number of tosses increases?", ans: 2,
+  options: ["It moves further away from 0.5", "It always equals 0.5 exactly", "It usually gets closer to 0.5, the theoretical probability", "It stays the same"],
+  fb: "With more trials the relative frequency usually gets closer to the theoretical probability of 0.5, but it is not guaranteed to match it exactly." });
+choose("s6c", 6, "q6c", { id: "6f", label: "Which rule simulates the spinner fairly?", ans: 0,
+  options: ["1 or 2 = red, 3 or 4 = green, 5 or 6 = blue", "1, 2 or 3 = red, 4 or 5 = green, 6 = blue", "1 = red, 2 = green, 3, 4, 5 or 6 = blue", "Odd = red, even = green, 6 = blue"],
+  fb: "Each colour must have the same chance, 1/3. Giving each colour 2 of the 6 numbers makes each colour 2/6 = 1/3." });
+choose("s6c", 6, "q6c", { id: "6g", label: "Why should Jai record a large number of simulated spins?", ans: 3,
+  options: ["So the results match the theory exactly", "Because a small number of rolls is not allowed", "So that every colour comes up the same number of times", "More trials usually give a relative frequency closer to the true probability"],
+  fb: "With only a few trials the results can be far from the true probability. Many trials usually give a better estimate, but never a guaranteed exact match." });
+
+/* Part 7 */
+const T7 = { corner: "", rows: ["Year 7", "Year 8", "Total"], cols: ["Canteen", "Packed lunch", "Total"],
+  cells: [[18, { a: 22 }, 40], [{ a: 25 }, 15, { a: 40 }], [43, { a: 37 }, 80]] };
+regTable(gridTable($("tw7a"), T7), 7, "q7a", "tw", $("fb7a"), "Year 7 packed = 40 − 18 = 22. Year 8 canteen = 43 − 18 = 25. Year 8 total = 80 − 40 = 40 (check: 25 + 15 = 40). Packed total = 80 − 43 = 37 (check: 22 + 15 = 37).",
+  { check: v => ({ kind: "int", n: v, d: 1 }), table: T7 });
+/* New stepped question (Part 7) */
+ans("p7d", 7, "q7d", { id: "7f", label: "Step 1: Number of students in Year 8", plain: true, kind: "int", n: 40, d: 1, show: "40", full: true, fb: "Use the Year 8 total: 25 + 15 = 40 students." });
+ans("p7d", 7, "q7d", { id: "7g", label: "Step 2: Number of students with a packed lunch", plain: true, kind: "int", n: 37, d: 1, show: "37", full: true, fb: "Use the packed lunch total: 22 + 15 = 37 students." });
+ans("p7d", 7, "q7d", { id: "7h", label: "Step 3: Number who are in Year 8 and have a packed lunch", plain: true, kind: "int", n: 15, d: 1, show: "15", full: true, fb: "And is one cell: row Year 8, column packed lunch = 15 students." });
+ans("p7d", 7, "q7d", { id: "7i", label: "Step 4: Number who are in Year 8 or have a packed lunch", plain: true, kind: "int", n: 62, d: 1, show: "62", full: true, fb: "Add Steps 1 and 2, then subtract Step 3 so the 15 students in both are only counted once: 40 + 37 − 15 = 62 students." });
+ans("p7d", 7, "q7d", { id: "7j", label: "Step 5: P(Year 8 or packed lunch)", kind: "frac", n: 62, d: 80, full: true, fb: "62 of the 80 students are in Year 8 or have a packed lunch, so the probability is 62/80." });
+ans("p7b", 7, "q7b", { id: "7a", label: "P(Year 8)", kind: "frac", n: 40, d: 80, fb: "Use the Year 8 total: 40 out of 80." });
+ans("p7b", 7, "q7b", { id: "7b", label: "P(Year 7 and packed lunch)", kind: "frac", n: 22, d: 80, fb: "And is one cell: row Year 7, column packed lunch = 22 out of 80." });
+ans("p7b", 7, "q7b", { id: "7c", label: "P(canteen or Year 8)", kind: "frac", n: 58, d: 80, fb: "Add each cell once: canteen (18 + 25) + Year 8 packed (15) = 58 out of 80." });
+ans("p7b", 7, "q7b", { id: "7d", label: "P(not canteen)", kind: "frac", n: 37, d: 80, fb: "Not canteen is the packed lunch column: 37 out of 80." });
+ans("p7c", 7, "q7c", { id: "7e", label: "Estimated number of the 480 students who are in Year 8 and use the canteen", plain: true, kind: "int", n: 150, d: 1, full: true, fb: "P(Year 8 and canteen) = 25/80. Estimate = 25/80 × 480 = 150 students." });
+
+/* Part 8 */
+inputVenn("v8a", 8, "q8a", "v8", { a: 16, ab: 8, b: 11, o: 10 }, ["Soccer", "Tennis"],
+  "Start with the 8 who like both. Soccer only = 24 − 8 = 16. Tennis only = 19 − 8 = 11. Neither = 45 − (16 + 8 + 11) = 10.");
+ans("p8b", 8, "q8b", { id: "8a", label: "P(soccer only)", kind: "frac", n: 16, d: 45, fb: "Soccer only is 24 − 8 = 16 people out of 45." });
+ans("p8b", 8, "q8b", { id: "8b", label: "P(soccer or tennis)", kind: "frac", n: 35, d: 45, fb: "Everyone inside the circles: 16 + 8 + 11 = 35 out of 45." });
+ans("p8b", 8, "q8b", { id: "8c", label: "P(neither)", kind: "frac", n: 10, d: 45, fb: "Neither is outside both circles: 45 − 35 = 10 out of 45." });
+/* New stepped question (Part 8) */
+ans("p8f", 8, "q8f", { id: "8j", label: "Step 1: Number who play an instrument only", plain: true, kind: "int", n: 13, d: 1, show: "13", full: true, fb: "Take the 5 who do both away from the instrument total: 18 − 5 = 13 students." });
+ans("p8f", 8, "q8f", { id: "8k", label: "Step 2: Number who sing only", plain: true, kind: "int", n: 7, d: 1, show: "7", full: true, fb: "Take the 5 who do both away from the sing total: 12 − 5 = 7 students." });
+ans("p8f", 8, "q8f", { id: "8l", label: "Step 3: Number who do neither", plain: true, kind: "int", n: 5, d: 1, show: "5", full: true, fb: "Add everyone inside the circles: 13 + 5 + 7 = 25. Neither = 30 − 25 = 5 students." });
+ans("p8f", 8, "q8f", { id: "8m", label: "Step 4: P(neither)", kind: "frac", n: 5, d: 30, full: true, fb: "5 of the 30 students do neither, so the probability is 5/30." });
+numVenn({ part: 8, q: "q8c", id: "nv", host: "nv8c", tray: "tray8c", fb: "fb8c", names: ["Even", "More than 6"],
+  nums: Array.from({ length: 10 }, (_, i) => i + 1),
+  correct: { a: [2, 4, 6], ab: [8, 10], b: [7, 9], o: [1, 3, 5] },
+  why: { a: "even numbers that are 6 or less", ab: "even numbers that are more than 6", b: "odd numbers that are more than 6", o: "odd numbers that are 6 or less" } });
+ans("p8c", 8, "q8c", { id: "8d", label: "P(even and more than 6)", kind: "frac", n: 2, d: 10, fb: "The overlap holds 8 and 10: 2 cards out of 10." });
+const ME = ["Yes, they are mutually exclusive", "No, they are not mutually exclusive"];
+choose("s8d", 8, "q8d", { id: "8e", label: "(a) a multiple of 4 &nbsp;and&nbsp; an odd number", ans: 0, options: ME, fb: "The multiples of 4 are 4 and 8, which are both even, so the events cannot happen together." });
+choose("s8d", 8, "q8d", { id: "8f", label: "(b) less than 4 &nbsp;and&nbsp; a prime number", ans: 1, options: ME, fb: "2 and 3 are less than 4 and prime, so the events can happen together." });
+choose("s8d", 8, "q8d", { id: "8g", label: "(c) a multiple of 5 &nbsp;and&nbsp; more than 7", ans: 1, options: ME, fb: "10 is a multiple of 5 and more than 7, so the events can happen together." });
+ans("p8e", 8, "q8e", { id: "8h", label: "P(A or B)", kind: "dec", n: 75, d: 100, show: "0.75", ph: "decimal", fb: "Mutually exclusive, so add: 0.3 + 0.45 = 0.75." });
+ans("p8e", 8, "q8e", { id: "8i", label: "P(neither A nor B)", kind: "dec", n: 25, d: 100, show: "0.25", ph: "decimal", fb: "Neither is the complement of A or B: 1 − 0.75 = 0.25." });
+
+/* ================= NAVIGATION ================= */
+$("partsList").replaceChildren(...PART_NAMES.map(n => el("li", { text: n })));
+const PARTS = Array.from({ length: NP }, (_, i) => i + 1);
+const SCREENS = ["start", ...PARTS.map(String), "review"];
+let cur = "start";
+const partItems = p => Q.filter(q => q.part === p);
+const partScore = p => { const it = partItems(p); return [it.reduce((s, q) => s + q.mark(), 0), it.reduce((s, q) => s + q.max, 0)]; };
+const allChecked = () => PARTS.every(p => checked[p]);
+const frontier = () => { for (const p of PARTS) if (!checked[p]) return p; return NP + 1; };
+const pct = (s, m) => Math.round(100 * s / m) + "%";
+const isPart = n => /^\d+$/.test(n);
+
+function show(name) {
+  clearSel();
+  SCREENS.forEach(s => $("s-" + s).hidden = s !== name);
+  cur = name;
+  $("partNav").hidden = !isPart(name);
+  if (name === "review") buildReview();
+  updateNav(); window.scrollTo(0, 0);
+}
+const missingOn = {};
+function updateNav() {
+  renderSteps();
+  if (!isPart(cur)) return;
+  const p = +cur, done = partItems(p).every(q => q.answered());
+  $("prevBtn").disabled = endedEarly ? !PARTS.some(q => q < p && checked[q]) : p === 1;
+  $("checkBtn").hidden = !!checked[p] || submitted;
+  if (missingOn[p] && !checked[p]) showMissing(p);
+  $("nextBtn").disabled = !checked[p];
+  $("nextBtn").textContent = endedEarly ? (PARTS.some(q => q > p && checked[q]) ? "Next part" : "Back to my scores") : p === NP ? "Go to submit page" : "Next part";
+  $("navHint").classList.toggle("warn", !checked[p] && !!missingOn[p]);
+  $("navHint").textContent = checked[p] ? "" : done ? "Press Check answers to see how you went." : missingOn[p] ? "You missed some answers. Fill in the boxes flashing orange, then press Check answers again." : "Answer every question in this part, then press Check answers.";
+}
+function renderSteps() {
+  const st = $("steps"); st.replaceChildren();
+  const f = frontier();
+  PARTS.forEach(i => {
+    const b = el("button", { class: "step" + (cur === String(i) ? " cur" : checked[i] ? " done" : ""), type: "button", text: i, "aria-label": "Part " + i + ": " + PART_NAMES[i - 1] });
+    b.disabled = endedEarly ? !checked[i] : i > f;
+    b.addEventListener("click", () => show(String(i)));
+    st.appendChild(b);
+  });
+  if (allChecked() || endedEarly) { const b = el("button", { class: "step" + (cur === "review" ? " cur" : ""), type: "button", text: "✓", "aria-label": "Scores and submit" }); b.addEventListener("click", () => show("review")); st.appendChild(b); }
+}
+document.addEventListener("input", () => { if (started) updateNav(); });
+document.addEventListener("change", () => { if (started) updateNav(); });
+document.addEventListener("pointerup", () => { if (started) setTimeout(updateNav, 0); });
+document.addEventListener("click", () => { if (started) setTimeout(updateNav, 0); });
+$("prevBtn").addEventListener("click", () => {
+  if (endedEarly) { const b = PARTS.filter(p => p < +cur && checked[p]).pop(); if (b) show(String(b)); return; }
+  show(String(+cur - 1));
+});
+$("nextBtn").addEventListener("click", () => {
+  if (!checked[+cur]) return;
+  if (endedEarly) { const n = PARTS.find(p => p > +cur && checked[p]); show(n ? String(n) : "review"); return; }
+  show(+cur === NP ? "review" : String(+cur + 1));
+});
+$("revBack").addEventListener("click", () => show(String(NP)));
+
+/* ---------- Check answers ---------- */
+function showMissing(p) {
+  const now = new Set(partItems(p).flatMap(q => q.miss()));
+  $("s-" + p).querySelectorAll(".missing").forEach(e => { if (!now.has(e)) e.classList.remove("missing"); });
+  now.forEach(e => e.classList.add("missing"));
+  return [...now];
+}
+function setMark(qEl, score, max) {
+  qEl.classList.remove("ok", "bad", "part");
+  qEl.classList.add(score === max ? "ok" : score === 0 ? "bad" : "part");
+  qEl.querySelector(".q-mark").textContent = score + " / " + max;
+}
+const smooth = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+$("checkBtn").addEventListener("click", () => {
+  const p = +cur;
+  if (checked[p] || submitted) return;
+  if (!partItems(p).every(q => q.answered())) {
+    missingOn[p] = true;
+    const m = showMissing(p);
+    updateNav();
+    if (m[0]) m[0].scrollIntoView({ behavior: smooth(), block: "center" });
+    return;
+  }
+  missingOn[p] = false;
+  $("s-" + p).querySelectorAll(".missing").forEach(e => e.classList.remove("missing"));
+  sel = null; checked[p] = true;
+  $("s-" + p).querySelectorAll("input.box").forEach(i => i.readOnly = true);
+  const items = partItems(p);
+  items.forEach(q => q.annotate(q.mark()));
+  [...new Set(items.map(q => q.q))].forEach(qid => { const it = items.filter(q => q.q === qid); setMark($(qid), it.reduce((s, q) => s + q.mark(), 0), it.reduce((s, q) => s + q.max, 0)); });
+  const [s, m] = partScore(p);
+  const r = $("res-" + p);
+  r.className = "part-result " + (s === m ? "good" : "mixed");
+  r.innerHTML = `<strong>Part ${p}: ${s}/${m} (${pct(s, m)})</strong><span>${s === m ? "All correct. Well done!" : "Read the feedback in the red boxes above, then go to the next part."}</span>`;
+  r.hidden = false;
+  updateNav();
+  sendLive(); // this part's score goes to the teacher's screen
+  const firstFb = $("s-" + p).querySelector(".fb");
+  (firstFb || r).scrollIntoView({ behavior: smooth(), block: "center" });
+});
+
+/* ---------- Start ---------- */
+const studentClass = () => LINK_CLASS || $("cl").value.trim();
+const nameOK = () => $("fn").value.trim() && studentClass();
+["fn", "cl"].forEach(id => $(id).addEventListener("input", () => { $("startBtn").disabled = !nameOK(); $("doneMsg").hidden = true; }));
+$("nameForm").addEventListener("submit", e => { e.preventDefault(); if (nameOK()) $("startBtn").click(); });
+// Enter starts the task once the details are filled in; otherwise it moves to the box that is still empty.
+["fn", "cl"].forEach(id => $(id).addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  e.preventDefault();
+  if (nameOK()) { $("startBtn").click(); return; }
+  if (!$("fn").value.trim()) $("fn").focus();
+  else if (!LINK_CLASS) $("cl").focus();
+}));
+$("startBtn").addEventListener("click", () => {
+  if (!nameOK() || started) return;
+  // Students submit once: the same name can't start again on this device after submitting or ending early.
+  if (alreadyDone()) { $("doneMsg").hidden = false; return; }
+  started = true; startTime = Date.now();
+  beginAttempt();
+  $("who").textContent = $("fn").value.trim() + " · " + studentClass();
+  ["fn", "cl"].forEach(id => $(id).disabled = true);
+  $("top").hidden = false; $("endBtn").hidden = false; show("1"); tick(); setInterval(tick, 1000);
+  sendLive(); // name goes to the teacher's screen
+});
+function elapsed() { const s = Math.floor(((submitted ? endTime : Date.now()) - startTime) / 1000); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+function tick() {
+  if (!started) return;
+  const t = $("timer"); t.textContent = elapsed() + (submitted ? "" : " / " + SUGGESTED_MINUTES + ":00");
+  t.classList.toggle("over", !submitted && Date.now() - startTime > SUGGESTED_MINUTES * 60000);
+}
+window.addEventListener("beforeunload", e => {
+  if (MODE !== "student") return;
+  if ((started && !submitted) || (submitted && !allSent())) { e.preventDefault(); e.returnValue = ""; }
+});
+
+/* ---------- Scores + submit ---------- */
+// Overall = total marks earned ÷ marks available. Ending early: only checked parts count; parts never checked are "not done".
+const countedParts = () => PARTS.filter(p => !endedEarly || checked[p]);
+function totals() { let s = 0, m = 0; countedParts().forEach(p => { const [a, b] = partScore(p); s += a; m += b; }); return [s, m]; }
+function buildReview() {
+  const t = $("scoreTable"); t.replaceChildren();
+  t.appendChild(el("tr", {}, [el("th", { text: "Part" }), el("th", { text: "Score", style: "text-align:right" }), el("th", { text: "Percent", style: "text-align:right" })]));
+  PARTS.forEach(p => {
+    if (endedEarly && !checked[p]) { t.appendChild(el("tr", {}, [el("td", { text: p + ". " + PART_NAMES[p - 1] }), el("td", { class: "n", text: "not done" }), el("td", { class: "n", text: "not done" })])); return; }
+    const [s, m] = partScore(p);
+    t.appendChild(el("tr", {}, [el("td", { text: p + ". " + PART_NAMES[p - 1] }), el("td", { class: "n", text: s + "/" + m }), el("td", { class: "n", text: pct(s, m) })]));
+  });
+  const [s, m] = totals();
+  t.appendChild(el("tr", { class: "total" }, [el("td", { text: "Total" }), el("td", { class: "n", text: m ? s + "/" + m : "not done" }), el("td", { class: "n", text: m ? pct(s, m) : "not done" })]));
+}
+$("submitBtn").addEventListener("click", () => {
+  if (submitted || !allChecked()) return;
+  submitted = true; endTime = Date.now(); tick();
+  $("submitBtn").disabled = true; $("submitBtn").textContent = "Submitted"; $("revBack").hidden = true;
+  $("revEyebrow").textContent = "Submitted"; $("revTitle").textContent = "Well done, " + $("fn").value.trim();
+  $("revSub").textContent = "Time taken: " + elapsed() + ". You can tap a part number at the top to look back at your feedback.";
+  $("endBtn").hidden = true; $("endConfirm").hidden = true;
+  sendLive(); finishAttempt();
+});
+
+/* ---------- End my task early ---------- */
+$("endBtn").addEventListener("click", () => { if (!submitted) { $("endConfirm").hidden = false; $("endNo").focus(); } });
+$("endNo").addEventListener("click", () => { $("endConfirm").hidden = true; $("endBtn").focus(); });
+$("endYes").addEventListener("click", () => {
+  $("endConfirm").hidden = true;
+  if (submitted) return;
+  endedEarly = true; submitted = true; endTime = Date.now(); tick();
+  clearSel();
+  document.querySelectorAll("#app input.box").forEach(i => i.readOnly = true);
+  document.querySelectorAll("#app select").forEach(x => x.disabled = true);
+  document.querySelectorAll("#app .missing").forEach(e => e.classList.remove("missing"));
+  $("endBtn").hidden = true;
+  $("submitBtn").hidden = true; $("revBack").hidden = true;
+  $("revEyebrow").textContent = "Task ended"; $("revTitle").textContent = "Well done, " + $("fn").value.trim();
+  $("revSub").textContent = "Time taken: " + elapsed() + ". Your scores have been sent to your teacher. Parts you didn't check show as not done." + (PARTS.some(p => checked[p]) ? " You can tap a part number at the top to look back at your feedback." : "");
+  show("review");
+  sendLive(); finishAttempt();
+});
+
+/* =====================================================================
+   LIVE SENDING (student → teacher's screen)
+   Each update holds the student's whole progress, so a missed update is
+   covered by the next. Unsent results are kept in this browser and resent
+   until the teacher's screen confirms them.
+   ===================================================================== */
+const OUTBOX = TASK_SLUG + ":outbox:" + ROOM;
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+let attemptId = newId();
+const DEVICE_KEY = TASK_SLUG + ":device";
+const deviceId = (() => { const d = store.get(DEVICE_KEY); if (typeof d === "string" && /^[A-Z2-9]{10}$/.test(d)) return d; const n = randCode(10); store.set(DEVICE_KEY, n); return n; })();
+
+/* ---------- One attempt per student ----------
+   The attempt keeps its id if the student reloads part-way through (same row on the teacher's screen).
+   After Submit or End my task, the same name can't start again on this device (students submit once). */
+const ATTEMPT_KEY = TASK_SLUG + ":attempt:" + ROOM;
+function alreadyDone() { const a = store.get(ATTEMPT_KEY); return !!(a && a.done && a.name === nameKey($("fn").value)); }
+function beginAttempt() {
+  const nk = nameKey($("fn").value), a = store.get(ATTEMPT_KEY);
+  attemptId = a && !a.done && a.name === nk && typeof a.id === "string" ? a.id : newId();
+  seq = 0;
+  store.set(ATTEMPT_KEY, { id: attemptId, name: nk, done: false, savedAt: Date.now() });
+}
+function finishAttempt() {
+  store.set(ATTEMPT_KEY, { id: attemptId, name: nameKey($("fn").value), done: true, savedAt: Date.now() });
+}
+let seq = 0, stBusy = false, lastPostFailed = false;
+const sentAt = {};
+
+function progressPayload() {
+  const r4 = x => Math.round(x * 10000) / 10000;
+  const parts = PARTS.map(p => { if (!checked[p]) return null; const [s, m] = partScore(p); return r4(s / m); });
+  let overall = null;
+  if (submitted) { const [s, m] = totals(); overall = m ? r4(s / m) : null; }
+  return { type: "progress", room: ROOM, id: attemptId, device: deviceId, seq: ++seq, name: $("fn").value.trim(), cls: studentClass(), parts, overall, finished: submitted, endedEarly, submittedAt: submitted ? endTime : null, acked: false };
+}
+// The outbox holds the latest update of every student on this device (e.g. a shared laptop), so nothing unsent is lost.
+let outboxMem = null; // copy in memory in case browser storage is blocked
+function getBox() {
+  let b = store.get(OUTBOX) || outboxMem;
+  if (b && b.type === "progress") b = { items: { [b.id]: b }, savedAt: b.savedAt }; // older single-result format
+  if (!b || typeof b.items !== "object" || !b.items) b = { items: {}, savedAt: Date.now() };
+  return b;
+}
+function saveBox(b) { outboxMem = b; store.set(OUTBOX, b); }
+const pending = () => Object.values(getBox().items).filter(o => o && !o.acked);
+function allSent() { return pending().length === 0; }
+function currentOutbox() { return getBox().items[attemptId] || null; }
+function sendLive() {
+  if (MODE !== "student") return;
+  const payload = progressPayload();
+  const b = getBox();
+  b.items[attemptId] = payload; b.savedAt = payload.savedAt = Date.now();
+  saveBox(b);
+  ensureConnection();
+  updateSendStatus();
+}
+// Each unconfirmed result is posted to Firebase (resent every 8 seconds until the teacher's screen confirms it).
+async function flushOutbox() {
+  for (const o of pending()) {
+    const k = o.id + ":" + o.seq;
+    if (sentAt[k] && Date.now() - sentAt[k] < 8000) continue;
+    sentAt[k] = Date.now();
+    const m = fbMsg(o); if (!m) continue;
+    try { await fbReq("POST", ROOM + "/in", m); lastPostFailed = false; }
+    catch (e) { lastPostFailed = !e.status; } // no status = no network; 401 = the teacher's screen hasn't opened this class yet
+  }
+}
+// Replies from the teacher's screen; only checked while something is waiting.
+async function stPoll() {
+  let got; try { got = await fbReq("GET", ROOM + "/out/" + deviceId); } catch (e) { return; }
+  if (!got || typeof got !== "object") return;
+  for (const k of Object.keys(got)) {
+    let d = null; try { d = JSON.parse(got[k] && got[k].p); } catch (e) {}
+    if (d && d.type === "ack") {
+      const b = getBox(), o = b.items[d.id];
+      if (o && d.seq >= o.seq && !o.acked) { o.acked = true; saveBox(b); }
+    }
+    fbReq("DELETE", ROOM + "/out/" + deviceId + "/" + k).catch(() => {});
+  }
+  updateSendStatus();
+}
+async function ensureConnection() {
+  if (MODE !== "student" || stBusy || allSent()) return;
+  stBusy = true;
+  try { await flushOutbox(); await stPoll(); } finally { stBusy = false; updateSendStatus(); }
+}
+setInterval(ensureConnection, 2000);
+window.addEventListener("online", () => { if (MODE === "student") { for (const k in sentAt) delete sentAt[k]; ensureConnection(); } });
+
+function updateSendStatus() {
+  if (MODE !== "student" || !started) return;
+  const o = currentOutbox();
+  const sent = (!o || o.acked) && allSent();
+  const pill = $("liveStat");
+  // Full wording, plus a short form that only shows on an upright phone (screen readers always get the full wording)
+  const say = (long, short, cls) => { pill.className = "live-stat" + cls; pill.replaceChildren(el("span", { class: "ls-long", text: long }), el("span", { class: "ls-short", "aria-hidden": "true", text: short })); };
+  if (!sent && lastPostFailed) say("Can't reach the live results. Keep this page open", "Not sent", "");
+  else if (sent) say("Sent to your teacher ✓", "✓ Sent", " ok");
+  else say("Waiting for your teacher's screen…", "Waiting…", "");
+  if (submitted) {
+    const s = $("saveStatus"); s.hidden = false;
+    if (sent) { s.className = "save ok"; s.textContent = "Sent to your teacher ✓"; }
+    else { s.className = "save wait"; s.textContent = "Waiting for your teacher's screen. Keep this page open and your results will send automatically."; }
+  }
+}
+
+/* ---------- Start the right page ---------- */
+if (MODE === "teacher") {
+  teacherInit();
+} else {
+  $("app").hidden = false;
+  document.title = TASK_TITLE;
+  if (LINK_CLASS) { $("classTag").hidden = false; $("classShow").textContent = LINK_CLASS; }
+  else { $("classField").hidden = false; $("cl").required = true; }
+  // A result from an earlier visit that never reached the teacher is sent now.
+  purgeExpired();
+  if (!allSent()) ensureConnection();
+}
+</script>
+</body>
+</html>
