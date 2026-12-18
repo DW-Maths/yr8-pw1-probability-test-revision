@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Probability Unit Review</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Lexend:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,500;0,600;1,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Lexend:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,500;0,600;1,500&family=Nunito:wght@800&display=swap">
 <style>
 :root{
   --paper:#f6f8fc; --grid:#e6ebf4; --surface:#ffffff; --ink:#1b2333; --muted:#596378;
@@ -199,6 +199,7 @@ table.scores tr.total td{border-bottom:0;border-top:2px solid var(--ink);font-fa
 input.box.missing,select.missing,.tray.missing,.slot.missing,.tiles.missing{background-color:var(--miss-soft)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .nav-hint.warn{color:var(--miss);font-weight:600}
+#app{padding-bottom:110px}
 /* inputs at 16px or more so phones don't zoom in when a box is tapped */
 @media (pointer:coarse){
   input.box,select.dd,.field input{font-size:16px}
@@ -351,6 +352,33 @@ td.pc.nd{color:var(--muted);font-style:italic;font-size:.9em}
 }
 
 </style>
+<style>
+.rcalc,.rcalc-btn{--rc-line:var(--accent,#2350b8);--rc-text:var(--ink,#1b2333);--rc-panel:var(--paper,#f6f8fc);--rc-key:var(--surface,#fff);--rc-op:var(--accent-soft,#e3eafb);color:var(--rc-text);font-family:Nunito,system-ui,sans-serif}
+.rcalc *,.rcalc-btn{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.rcalc-btn{position:fixed;right:18px;bottom:18px;z-index:40;border-radius:50%;width:62px;height:62px;padding:0;font-size:1.6rem;line-height:1;background:var(--rc-op);border:2.5px solid var(--rc-line);box-shadow:3px 3px 0 var(--rc-line);cursor:pointer}
+.rcalc{position:fixed;right:18px;bottom:92px;z-index:40;box-sizing:border-box;background:var(--rc-panel);border:2.5px solid var(--rc-line);border-radius:16px;padding:12px;width:250px;box-shadow:5px 5px 0 var(--rc-line);display:none}
+.rcalc.open{display:block}
+.rcalc-btn[hidden],.rcalc[hidden]{display:none}
+.rcalc-disp{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;font-weight:800;font-size:1.3rem;line-height:1.15;text-align:right;padding:2px 8px;border:2px solid var(--rc-line);border-radius:10px;min-height:50px;max-height:112px;overflow:auto;overflow-wrap:anywhere;margin-bottom:8px;background:var(--rc-key);cursor:move;touch-action:none;user-select:none;-webkit-user-select:none}
+.rcalc-disp.msg{font-size:1rem}
+.rcalc-fr{display:inline-flex;flex-direction:column;align-items:stretch;text-align:center;font-size:1.05rem;line-height:1.1;margin:0 3px}
+.rcalc-fr>span{padding:0 4px;min-width:1.1em;min-height:1.1em}
+.rcalc-fr>span:first-child{border-bottom:2px solid var(--rc-line)}
+.rcalc-fr>span.cur{background:var(--rc-op);border-radius:4px}
+.rcalc-fr>span:first-child.cur{border-radius:4px 4px 0 0}
+.rcalc-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.rcalc-keys button{height:50px;padding:0;border-radius:10px;border:2px solid var(--rc-line);background:var(--rc-key);color:var(--rc-text);font:800 1rem Nunito,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+.rcalc-keys button.op{background:var(--rc-op)}
+.rcalc-keys button.eq{grid-column:span 3;background:var(--rc-line);color:var(--rc-key)}
+.rcalc-keys button:active{filter:brightness(.88)}
+.rcalc button:focus-visible,.rcalc-btn:focus-visible{outline:3px solid var(--rc-text);outline-offset:2px}
+.rcalc-ico{display:inline-flex;flex-direction:column;align-items:center;gap:3px;vertical-align:middle}
+.rcalc-ico i{display:block;width:10px;height:10px;border:2px solid var(--rc-line);border-radius:2px}
+.rcalc-ico b{display:block;width:20px;height:2.5px;background:var(--rc-text)}
+@media (max-height:640px){.rcalc{bottom:10px;right:88px;width:230px;padding:8px}.rcalc-disp{margin-bottom:6px;min-height:44px}.rcalc-keys{gap:4px}.rcalc-keys button{height:44px}}
+@media (max-height:420px){.rcalc-keys button{height:38px}}
+@media print{.rcalc,.rcalc-btn{display:none!important}}
+</style>
 </head>
 <body>
 
@@ -378,11 +406,11 @@ td.pc.nd{color:var(--muted);font-style:italic;font-size:.9em}
       <p class="muted">About 40 minutes. There are eight parts, one for each topic in the unit. At the end of each part, press <b>Check answers</b> and read the feedback before you move on.</p>
     </div>
     <div class="panel">
-      <div class="panel-head"><h2>Your details</h2><p class="muted">Type your name so your teacher gets your results. If someone in your class has the same first name, add the first letter of your surname (e.g. Ava R).</p></div>
+      <div class="panel-head"><h2>Your details</h2><p class="muted">Type your first name so your teacher gets your results. If someone in your class has the same first name, add your surname initial, e.g. Sam B.</p></div>
       <form class="form" id="nameForm" autocomplete="off">
         <div class="field"><label for="fn">First name</label><input id="fn" required maxlength="40"></div>
         <div class="class-tag" id="classTag" hidden>Class: <span id="classShow"></span></div>
-        <div class="field" id="classField" hidden><label for="cl">Class</label><input id="cl" maxlength="20" placeholder="Year.Class (e.g. 8.1)"></div>
+        <div class="field" id="classField" hidden><label for="cl">Class</label><input id="cl" maxlength="20" placeholder="Year.Class (e.g. 9.1)"></div>
       </form>
       <ul class="parts-list" id="partsList"></ul>
       <div class="key"><b>Key reminders</b>
@@ -393,8 +421,8 @@ td.pc.nd{color:var(--muted);font-style:italic;font-size:.9em}
           <li>Relative frequency = times the event happened ÷ number of trials. Expected number = probability × number of trials.</li>
           <li>In a Venn diagram, fill in the overlap first. Mutually exclusive events cannot happen together.</li>
         </ul></div>
-      <div class="key"><b>Simplify your fractions.</b> When an answer can be simplified, there is a second box. Write your answer in the first box, then write it in simplest form in the second box. Example: <b>6/8</b> = <b>3/4</b>. Type a fraction as top number / bottom number, e.g. <b>3/4</b>.</div>
-      <p class="t-warn" id="doneMsg" role="alert" hidden>You have already submitted this task on this device. If you need another go, ask your teacher.</p>
+      <div class="key"><b>Calculator.</b> Tap 🧮 in the bottom corner of each part to open the on-screen calculator. Tap it again to hide it.</div>
+      <div class="key"><b>Simplify your fractions.</b> When an answer can be simplified, there is a second box. Write your answer in the first box, then write it in simplest form in the second box. Example: <b>6/10</b> = <b>3/5</b>. Type a fraction as top number / bottom number, e.g. <b>3/5</b>.</div>
       <div class="nav"><span></span><button class="btn primary" id="startBtn" disabled>Start the task</button></div>
     </div>
   </section>
@@ -405,7 +433,7 @@ td.pc.nd{color:var(--muted);font-style:italic;font-size:.9em}
     <div class="q" id="q1a">
       <div class="q-top"><span class="q-num">1</span><span>A bag has 3 red, 7 blue and 2 yellow counters. One counter is drawn at random. Find each probability.</span><span class="q-mark"></span></div>
       <div class="key">How to type a fraction: top number, then a slash <b>/</b>, then the bottom number.<br>
-        Example: 4 counters out of 12 → type <span class="ex"><code>4/12</code></span> in the first box and <span class="ex"><code>1/3</code></span> in the simplified box. Some answers can't be simplified, so they only have one box.</div>
+        Example: 6 counters out of 20 → type <span class="ex"><code>6/20</code></span> in the first box and <span class="ex"><code>3/10</code></span> in the simplified box. Some answers can't be simplified, so they only have one box.</div>
       <div class="prob-list" id="p1a"></div>
     </div>
     <div class="q" id="q1b">
@@ -549,8 +577,8 @@ td.pc.nd{color:var(--muted);font-style:italic;font-size:.9em}
       <div id="fb7a"></div>
     </div>
     <div class="q" id="q7d">
-      <div class="q-top"><span class="q-num">22</span><span>One of the 80 students is chosen at random. Use your table and work through the steps to find <span class="sn">P(Year 8 or packed lunch)</span>.</span><span class="q-mark"></span></div>
-      <p class="tip">Inclusive or: a student who is in Year 8 <b>and</b> has a packed lunch is only counted once.</p>
+      <div class="q-top"><span class="q-num">22</span><span>One of the 80 students is chosen at random. Use your table and work through the steps to find <span class="sn">P(Year 7 or canteen)</span>.</span><span class="q-mark"></span></div>
+      <p class="tip">Inclusive or: a student who is in Year 7 <b>and</b> buys from the canteen is only counted once.</p>
       <div class="prob-list" id="p7d"></div>
     </div>
     <div class="q" id="q7b">
@@ -605,7 +633,7 @@ td.pc.nd{color:var(--muted);font-style:italic;font-size:.9em}
         <p class="muted" id="revSub">Here are your scores. Press Submit to send them to your teacher.</p></div>
       <div class="scores-wrap"><table class="scores" id="scoreTable"></table></div>
       <div class="save" id="saveStatus" role="status" hidden></div>
-      <div class="nav"><button class="btn" id="revBack">Back to Part 8</button><span style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn primary" id="submitBtn">Submit</button></span></div>
+      <div class="nav"><button class="btn" id="revBack">Back to Part 8</button><span style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn primary" id="submitBtn">Submit</button><button class="btn primary" id="againBtn" type="button" hidden>Start again</button></span></div>
     </div>
   </section>
 
@@ -677,6 +705,141 @@ td.pc.nd{color:var(--muted);font-style:italic;font-size:.9em}
   </section>
 </main>
 
+<button class="rcalc-btn" id="rcalcBtn" type="button" aria-label="Calculator" aria-expanded="false" aria-controls="rcalc" title="Calculator" hidden>🧮</button>
+<div class="rcalc" id="rcalc" role="dialog" aria-label="Calculator"><div class="rcalc-disp" id="rcalcDisp" role="status">0</div><div class="rcalc-keys" id="rcalcKeys"></div></div>
+<script>
+const Calc = (() => {
+  // Exact fractions throughout (BigInt), so 0.1 + 0.2 = 0.3 and thirds stay thirds. No eval.
+  const gcd = (a, b) => { a = a < 0n ? -a : a; while (b) [a, b] = [b, a % b]; return a; };
+  const R = (n, d) => { if (d === 0n) throw 0; if (d < 0n) { n = -n; d = -d; } const g = gcd(n, d) || 1n; return { n: n / g, d: d / g }; };
+  const num = s => { if (!/\d/.test(s)) throw 0; const [a, b = ""] = s.split("."); return R(BigInt((a || "0") + b), 10n ** BigInt(b.length)); };
+  const tidy = s => s.includes(".") ? s.replace(/0+$/, "").replace(/\.$/, "") : s;
+  // Decimal text: up to 10 significant figures, whole numbers in full up to 12 digits.
+  function dec(v) {
+    const neg = v.n < 0n, n = neg ? -v.n : v.n, d = v.d, sign = neg ? "−" : "";
+    if (n === 0n) return "0";
+    const L = String(n / d).length, whole = n / d;
+    if (d === 1n && L <= 12) return sign + whole;
+    let e = whole ? L - 1 : -1; if (!whole) { let x = n * 10n; while (x / d === 0n) { x *= 10n; e--; } }
+    const k = 9 - e; // decimal places that give 10 significant figures
+    const q = k >= 0 ? (2n * n * 10n ** BigInt(k) + d) / (2n * d) : (2n * n + d * 10n ** BigInt(-k)) / (2n * d * 10n ** BigInt(-k));
+    let s = String(q); if (s.length > 10) { e++; s = s.slice(0, 10); }
+    if (e > 11 || e < -8) return sign + tidy(s[0] + "." + s.slice(1)) + " × 10^" + e;
+    if (e >= 9) return sign + s + "0".repeat(e - 9);
+    return sign + tidy(e >= 0 ? s.slice(0, e + 1) + "." + s.slice(e + 1) : "0." + "0".repeat(-e - 1) + s);
+  }
+  const canFrac = v => v.d !== 1n && String(v.n).replace("-", "").length <= 6 && String(v.d).length <= 6;
+  // The calculation is a list: {s:"12.5"} number, {o:"+"} sign or bracket, {f:["3","4"],c:0|1} fraction being typed, {v,fr} a worked-out value
+  let T = [], res = null, err = false;
+  const last = () => T[T.length - 1];
+  const value = t => t.s !== undefined ? num(t.s) : t.f ? (a => R(a[0].n * a[1].d, a[0].d * a[1].n))(t.f.map(num)) : t.v;
+  function evaluate(list) {
+    let i = 0; const is = o => list[i] && list[i].o === o;
+    const atom = () => {
+      if (is("(")) { i++; const v = sum(); if (!is(")")) throw 0; i++; return v; }
+      const t = list[i++]; if (!t || t.o) throw 0; return value(t);
+    };
+    const unary = () => { if (is("−")) { i++; const v = unary(); return R(-v.n, v.d); } if (is("+")) { i++; return unary(); } return atom(); };
+    const product = () => {
+      let a = unary();
+      for (;;) {
+        if (is("÷")) { i++; const b = unary(); a = R(a.n * b.d, a.d * b.n); }
+        else if (is("×")) { i++; const b = unary(); a = R(a.n * b.n, a.d * b.d); }
+        else if (list[i] && (!list[i].o || is("("))) { const b = atom(); a = R(a.n * b.n, a.d * b.d); } // 2(3 + 4)
+        else return a;
+      }
+    };
+    const sum = () => { let a = product(); while (is("+") || is("−")) { const s = list[i++].o === "+" ? 1n : -1n, b = product(); a = R(a.n * b.d + s * b.n * a.d, a.d * b.d); } return a; };
+    const v = sum(); if (i < list.length) throw 0; return v;
+  }
+  function percent() { // always just converts to a decimal: 25 → 0.25
+    const conv = v => { const p = R(v.n, v.d * 100n); return { v: p, fr: false }; };
+    if (res) { res = conv(res.v); return; }
+    const t = last(); if (!t) return;
+    try {
+      if (t.o === ")") {
+        let d = 0, j = T.length - 1; for (; j >= 0; j--) { if (T[j].o === ")") d++; if (T[j].o === "(" && --d === 0) break; }
+        if (j >= 0) { const v = conv(evaluate(T.slice(j))); T.splice(j, T.length - j, v); }
+      } else if (!t.o) T[T.length - 1] = conv(value(t));
+    } catch (e) {}
+  }
+  function press(k) {
+    if (err) { err = false; if (k === "⌫") return draw(); if (k !== "C") T = []; }
+    if (k === "C") { T = []; res = null; }
+    else if (k === "⌫") {
+      if (res) res = null; // back to the calculation, to fix it
+      else { const t = last();
+        if (t && t.f) { if (t.f[t.c]) t.f[t.c] = t.f[t.c].slice(0, -1); else if (t.c) t.c = 0; else T.pop(); if (last() === t && t.c === 0 && !t.f[0] && !t.f[1]) T.pop(); }
+        else if (t && t.s !== undefined && t.s.length > 1) t.s = t.s.slice(0, -1);
+        else T.pop(); }
+    }
+    else if (k === "=") { if (!T.length || res) return; try { const v = evaluate(T); res = { v, fr: T.some(t => t.f || t.fr) && canFrac(v) }; } catch (e) { err = true; } }
+    else if (k === "%") percent();
+    else if (k === "frac") {
+      if (res) { if (canFrac(res.v)) res.fr = !res.fr; }
+      else { const t = last();
+        if (t && t.f) { if (t.f[0] && t.f[1]) t.c = 1 - t.c; else if (t.f[0]) t.c = 1; }
+        else if (t && t.s !== undefined) T[T.length - 1] = { f: [t.s, ""], c: 1 };
+        else if (!t || !t.v) T.push({ f: ["", ""], c: 0 }); }
+    }
+    else if ("0123456789.".includes(k)) {
+      if (res) { T = []; res = null; }
+      let t = last(); if (!t || t.o) T.push(t = { s: "" }); else if (t.v) return draw(); // a converted or carried value needs + − × ÷ next
+      const s = t.f ? t.f[t.c] : t.s;
+      if ((k === "." && s.includes(".")) || s.replace(".", "").length >= 12) return draw();
+      const x = s === "0" && k !== "." ? k : s === "" && k === "." ? "0." : s + k;
+      if (t.f) t.f[t.c] = x; else t.s = x;
+    }
+    else { // + − × ÷ ( )
+      if (res) { T = k === "(" || k === ")" ? [] : [{ v: res.v, fr: res.fr }]; res = null; }
+      const t = last(); if (t && t.f && !t.f[1]) return draw(); // finish the fraction first
+      T.push({ o: k });
+    }
+    draw();
+  }
+  const el = (cls, text) => { const e = document.createElement("span"); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+  const frac = (a, b, c) => { const f = el("rcalc-fr"); f.append(el(c === 0 ? "cur" : "", a), el(c === 1 ? "cur" : "", b)); f.setAttribute("role", "img"); f.setAttribute("aria-label", (a || "blank") + " over " + (b || "blank")); return f; };
+  function showVal(t) {
+    if (!t.fr) { const s = dec(t.v), m = s.split("^"), e = el("", m[0]); if (m[1]) { const p = document.createElement("sup"); p.textContent = m[1].replace("-", "−"); e.append(p); } return [e]; }
+    const neg = t.v.n < 0n; return [...(neg ? [el("", "−")] : []), frac(String(neg ? -t.v.n : t.v.n), String(t.v.d))];
+  }
+  const $ = id => document.getElementById(id), box = $("rcalc"), btn = $("rcalcBtn"), disp = $("rcalcDisp"), keys = $("rcalcKeys");
+  function draw() {
+    disp.className = "rcalc-disp" + (err ? " msg" : "");
+    if (err) { disp.textContent = "Can't work that out"; return; }
+    if (res) disp.replaceChildren(...showVal(res));
+    else if (!T.length) disp.textContent = "0";
+    else disp.replaceChildren(...T.flatMap((t, i) => t.f ? [frac(t.f[0], t.f[1], i === T.length - 1 ? t.c : -1)] : t.v ? showVal(t) : [el("", t.s !== undefined ? t.s : t.o)]));
+    disp.scrollTop = disp.scrollHeight;
+  }
+  const KEYS = ["7", "8", "9", "÷", "4", "5", "6", "×", "1", "2", "3", "−", "0", ".", "⌫", "+", "C", "%", "(", ")", "frac", "="];
+  const NAMES = { "÷": "divide", "×": "times", "−": "minus", "+": "plus", "⌫": "delete last", C: "clear", "%": "percent to decimal", "(": "open bracket", ")": "close bracket", frac: "fraction", "=": "equals", ".": "decimal point" };
+  KEYS.forEach(k => { const b = document.createElement("button"); b.type = "button"; b.dataset.k = k; if (NAMES[k]) b.setAttribute("aria-label", NAMES[k]);
+    if (k === "frac") b.innerHTML = '<span class="rcalc-ico"><i></i><b></b><i></i></span>'; else b.textContent = k;
+    b.className = k === "=" ? "eq" : "÷×−+%()frac".includes(k) ? "op" : ""; b.onclick = () => press(k); keys.append(b); });
+  // Opens in the corner; drag it by the number display. It always stays inside the window.
+  let pos = null, drag = null;
+  function place() { if (!pos) { box.style.cssText = ""; return; }
+    pos.x = Math.max(4, Math.min(pos.x, innerWidth - box.offsetWidth - 9)); pos.y = Math.max(4, Math.min(pos.y, innerHeight - box.offsetHeight - 9));
+    box.style.cssText = "left:" + pos.x + "px;top:" + pos.y + "px;right:auto;bottom:auto"; }
+  disp.addEventListener("pointerdown", e => { const r = box.getBoundingClientRect(); drag = { x: e.clientX - r.left, y: e.clientY - r.top }; disp.setPointerCapture(e.pointerId); });
+  disp.addEventListener("pointermove", e => { if (drag) { pos = { x: e.clientX - drag.x, y: e.clientY - drag.y }; place(); } });
+  ["pointerup", "pointercancel"].forEach(n => disp.addEventListener(n, () => drag = null));
+  addEventListener("resize", place);
+  // Keyboard works only after the calculator was the last thing touched, so it never catches typing in an answer box.
+  let active = false; const inside = t => box.contains(t) || btn.contains(t);
+  document.addEventListener("pointerdown", e => { active = inside(e.target); if (active && document.activeElement && !inside(document.activeElement)) document.activeElement.blur(); }, true);
+  document.addEventListener("focusin", e => active = inside(e.target));
+  document.addEventListener("keydown", e => {
+    if (!active || !box.classList.contains("open") || e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = { "/": "÷", "*": "×", "-": "−", Enter: "=", Backspace: "⌫", Delete: "C", f: "frac" }[e.key] || e.key;
+    if (e.key === "Escape") { toggle(false); btn.focus(); } else if (KEYS.includes(k)) { e.preventDefault(); press(k); }
+  });
+  function toggle(on) { box.classList.toggle("open", on); btn.setAttribute("aria-expanded", String(box.classList.contains("open"))); place(); }
+  btn.onclick = () => toggle();
+  return { press, clear() { press("C"); }, show(on) { btn.hidden = !on; box.hidden = !on; if (!on) toggle(false); } };
+})();
+</script>
 <script>
 /* ---------- Settings ---------- */
 const TASK_SLUG = "yr8-pw1-probability-test-revision";       // also the GitHub repository name
@@ -686,78 +849,243 @@ const PART_NAMES = ["Language of chance", "Lists and tree diagrams", "Tables and
   "Complementary events", "Experiments and simulations", "Two-way tables", "Venn diagrams"];
 const NP = PART_NAMES.length;
 
-/* ---------- Which page: no room code = teacher screen; ?room=… = student page ---------- */
+const $ = id => document.getElementById(id);
+
+/* =====================================================================
+   LIVE CONNECTION (pasted unchanged from the review-interactive-task skill)
+   ===================================================================== */
+// Live connection, saved classes, retakes and resume for review tasks.
+// Paste into the task's inline <script> (it is not a separate file on GitHub). No Firebase SDK, no PeerJS.
+// The page must define, before this code:
+//   TASK_SLUG   the repository name, e.g. "surds-review"
+//   PART_NAMES  short part names, e.g. ["Simplify", "Expand"]
+// and these hooks (they draw the screen; this file never touches the page itself):
+//   onTable()              teacher: redraw the results table from TS
+//   onConn(state)          teacher: "wait" | "live" | "off" | "taken"
+//   onExpired(classes)     teacher: class names just removed after 14 days
+//   onSendStatus(sent)     student: true = the teacher's screen has everything for this attempt
+
+/* ---------- Shared ---------- */
+const FB = { key: "AIzaSyB6j84RQmvP6kDgtduqy1A6cVq-6mCDUVI", db: "https://dw-maths-live-default-rtdb.asia-southeast1.firebasedatabase.app", path: "reviews" };
+const AUTH_URL = "https://identitytoolkit.googleapis.com/v1/", TOKEN_URL = "https://securetoken.googleapis.com/v1/";
 const params = new URLSearchParams(location.search);
 const ROOM = (params.get("room") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
 const LINK_CLASS = (params.get("class") || "").trim().slice(0, 20);
 const MODE = ROOM ? "student" : "teacher";
-const $ = id => document.getElementById(id);
+const DAY_MS = 24 * 60 * 60 * 1000, KEEP_MS = 14 * DAY_MS;
 
-/* ---------- Saved in this browser only (wrapped so blocked storage never breaks the page) ---------- */
+// All dw-maths.github.io tasks share one browser storage, so every key starts with TASK_SLUG + ":".
 const store = {
   get(k) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
-  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} },
+  keys(prefix) { try { return Object.keys(localStorage).filter(k => k.startsWith(prefix)); } catch (e) { return []; } }
 };
-// Results are kept in this browser for 14 days after a class is started (or until Clear).
-const DAY_MS = 24 * 60 * 60 * 1000;
-const KEEP_MS = 14 * DAY_MS;
-function purgeExpired() {
-  const gone = [];
-  try {
-    const now = Date.now();
-    Object.keys(localStorage).forEach(k => {
-      if (k.startsWith(TASK_SLUG + ":room:")) {
-        const v = store.get(k);
-        if (!v || typeof v.created !== "number" || now - v.created > KEEP_MS) {
-          localStorage.removeItem(k);
-          if (MODE === "teacher") tFbDel(k.slice((TASK_SLUG + ":room:").length));
-          if (v && v.cls) gone.push(v.cls);
-        }
-      } else if (k.startsWith(TASK_SLUG + ":outbox:") || k.startsWith(TASK_SLUG + ":attempt:")) {
-        const v = store.get(k);
-        if (!v || typeof v.savedAt !== "number" || now - v.savedAt > KEEP_MS) localStorage.removeItem(k);
-      }
-    });
-    const cur = store.get(TASK_SLUG + ":current-room");
-    if (cur && !store.get(TASK_SLUG + ":room:" + cur)) localStorage.removeItem(TASK_SLUG + ":current-room");
-  } catch (e) {}
-  return gone;
+const ID_ABC = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // no I, L, O, 0, 1
+function randCode(n) {
+  const r = new Uint32Array(n);
+  try { crypto.getRandomValues(r); } catch (e) { for (let i = 0; i < n; i++) r[i] = Math.floor(Math.random() * 1e9); }
+  return Array.from(r, x => ID_ABC[x % ID_ABC.length]).join("");
 }
-// Live connection: Firebase Realtime Database over plain HTTPS, so results cross the staff and student
-// wireless networks. Students only drop their results in; this laptop reads them, then deletes them.
-const FB = { key: "AIzaSyB6j84RQmvP6kDgtduqy1A6cVq-6mCDUVI", db: "https://dw-maths-live-default-rtdb.asia-southeast1.firebasedatabase.app" };
-const FB_TASK = "y8prob";
-const FB_AUTH = "https://identitytoolkit.googleapis.com/v1/", FB_TOKEN = "https://securetoken.googleapis.com/v1/";
-function fbUrl(p, tok) { return FB.db + "/" + FB_TASK + "/" + p + ".json" + (tok ? "?auth=" + encodeURIComponent(tok) : ""); }
+const nameKey = n => String(n || "").trim().replace(/\s+/g, " ").toLowerCase();
+
+function fbUrl(p, tok) { return FB.db + "/" + FB.path + "/" + p + ".json" + (tok ? "?auth=" + encodeURIComponent(tok) : ""); }
 async function fbReq(method, p, body, tok) {
   const o = { method, cache: "no-store" }; if (body !== undefined) o.body = JSON.stringify(body);
   const r = await fetch(fbUrl(p, tok), o);
   if (!r.ok) { const e = new Error("fb " + r.status); e.status = r.status; throw e; }
   return r.json();
 }
-function fbMsg(d) { const p = JSON.stringify(d); return p.length < 5900 ? { p, t: Date.now() } : null; }
-const ID_ABC = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // no 0/O, 1/I/L
-function randCode(n) {
-  const r = new Uint32Array(n); let s = "";
-  try { crypto.getRandomValues(r); } catch (e) { for (let i = 0; i < n; i++) r[i] = Math.floor(Math.random() * 1e9); }
-  for (let i = 0; i < n; i++) s += ID_ABC[r[i] % ID_ABC.length];
-  return s;
+function fbMsg(d, max = 5900) { const p = JSON.stringify(d); return p.length < max ? { p, t: Date.now() } : null; }
+
+/* ---------- Teacher: classes saved in this browser ---------- */
+const CUR_KEY = TASK_SLUG + ":current-room", roomKey = r => TASK_SLUG + ":room:" + r;
+const T_AUTH = TASK_SLUG + ":fb-auth", T_DEL = TASK_SLUG + ":fb-delete";
+let TS = null; // the open class: { room, cls, created, rows: { nameKey: row } }
+let tRetry = 0, tTimer = null, tES = null, tTok = null, tTokExp = 0;
+const tSeen = {};
+
+function saveTS() { if (TS) { store.set(roomKey(TS.room), TS); store.set(CUR_KEY, TS.room); } }
+function savedClasses() { return store.keys(TASK_SLUG + ":room:").map(k => store.get(k)).filter(v => v && v.room && v.rows).sort((a, b) => b.created - a.created); }
+function studentLink() { return location.origin + location.pathname + "?room=" + TS.room + "&class=" + encodeURIComponent(TS.cls); }
+function startClass(cls) { TS = { room: randCode(6), cls: String(cls).trim().slice(0, 20), created: Date.now(), rows: {} }; saveTS(); tRetry = 0; tListen(); }
+function openClass(room) { const v = store.get(roomKey(room)); if (!v) return false; TS = v; saveTS(); tRetry = 0; tListen(); return true; }
+function closeClass() { tStop(); TS = null; store.del(CUR_KEY); } // "All classes": results stay saved
+function clearClass() { if (!TS) return; const r = TS.room; closeClass(); store.del(roomKey(r)); tFbDel(r); }
+function newLink() { if (!TS) return; const old = TS.room; TS.room = randCode(6); saveTS(); store.del(roomKey(old)); tFbDel(old); tRetry = 0; tListen(); } // keeps the results and the start date
+function purgeClasses() {
+  const gone = [];
+  store.keys(TASK_SLUG + ":room:").forEach(k => {
+    const v = store.get(k);
+    if (v && typeof v.created === "number" && Date.now() - v.created <= KEEP_MS) return;
+    store.del(k); tFbDel(k.split(":").pop()); if (v && v.cls) gone.push(v.cls);
+  });
+  if (TS && !store.get(roomKey(TS.room))) closeClass();
+  if (gone.length) onExpired(gone);
+}
+function teacherInit() { // call once when MODE === "teacher"; reopens the class that was open before a refresh
+  purgeClasses(); tFbDelRun();
+  setInterval(() => { purgeClasses(); tFbDelRun(); }, 60 * 1000);
+  const cur = store.get(CUR_KEY); if (cur) openClass(cur);
 }
 
-/* =====================================================================
-   TEACHER SCREEN
-   Each class is saved in this browser for 14 days (or until Clear), with its own link.
-   ===================================================================== */
-const CUR_KEY = TASK_SLUG + ":current-room";
-const roomKey = r => TASK_SLUG + ":room:" + r;
-const T_AUTH = TASK_SLUG + ":fb-auth", T_DEL = TASK_SLUG + ":fb-delete";
-let TS = null;                 // { room, cls, created, rows: { key: row } }
-let tRetry = 0, tTimer = null, tES = null, tTok = null, tTokExp = 0;
+/* ---------- Teacher: one row per student (first name, any device), showing the latest attempt ---------- */
+function storeProgress(d) {
+  const name = String(d.name || "").trim().replace(/\s+/g, " ").slice(0, 40); if (!name) return;
+  const key = nameKey(name), now = Date.now(), att = String(d.id || "").slice(0, 40), seq = Number(d.seq) || 0;
+  const started = typeof d.startedAt === "number" ? Math.min(d.startedAt, now) : now;
+  const blank = () => ({ parts: PART_NAMES.map(() => null), overall: null, finished: false, endedEarly: false, submittedAt: null, seq: 0 });
+  let row = TS.rows[key];
+  if (!row) row = TS.rows[key] = Object.assign({ name, joined: now, attempts: 0, seen: [], attempt: null, attemptStart: 0 }, blank());
+  if (!row.seen.includes(att)) { row.seen.push(att); if (row.seen.length > 50) row.seen.shift(); row.attempts++; }
+  if (att !== row.attempt) {
+    if (row.attempt && started < row.attemptStart) { saveTS(); onTable(); return; } // an older attempt arriving late: counted, not shown
+    Object.assign(row, blank(), { attempt: att, attemptStart: started });
+  } else if (seq <= row.seq) return; // a resend, or an older update arriving late
+  const ok = v => typeof v === "number" && v >= 0 && v <= 1;
+  row.name = name; row.seq = seq;
+  row.parts = PART_NAMES.map((_, i) => (Array.isArray(d.parts) && ok(d.parts[i]) ? d.parts[i] : null));
+  row.overall = ok(d.overall) ? d.overall : null;
+  row.finished = !!d.finished; row.endedEarly = !!(d.finished && d.endedEarly);
+  row.submittedAt = d.finished ? (typeof d.submittedAt === "number" ? d.submittedAt : now) : null;
+  saveTS(); onTable();
+}
 
-function newRoomCode() { return randCode(6); }
-function saveTS() { if (!TS) return; store.set(roomKey(TS.room), TS); store.set(CUR_KEY, TS.room); }
-const nameKey = n => String(n || "").trim().replace(/\s+/g, " ").toLowerCase();
+/* ---------- Teacher: Firebase (anonymous sign-in, so only this browser can read and delete its classes) ---------- */
+async function tAuth() {
+  if (tTok && Date.now() < tTokExp - 300000) return tTok;
+  const a = store.get(T_AUTH);
+  if (a && a.rt) {
+    const r = await fetch(TOKEN_URL + "token?key=" + FB.key, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "grant_type=refresh_token&refresh_token=" + encodeURIComponent(a.rt) });
+    if (r.ok) { const j = await r.json(); tTok = j.id_token; tTokExp = Date.now() + (Number(j.expires_in) || 3600) * 1000; if (j.refresh_token && j.refresh_token !== a.rt) { a.rt = j.refresh_token; store.set(T_AUTH, a); } return tTok; }
+    if (r.status >= 500) throw new Error("auth " + r.status);
+  }
+  const r = await fetch(AUTH_URL + "accounts:signUp?key=" + FB.key, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ returnSecureToken: true }) });
+  if (!r.ok) throw new Error("auth " + r.status);
+  const j = await r.json(); store.set(T_AUTH, { rt: j.refreshToken, uid: j.localId });
+  tTok = j.idToken; tTokExp = Date.now() + (Number(j.expiresIn) || 3600) * 1000; return tTok;
+}
+function tStop() { clearTimeout(tTimer); if (tES) { try { tES.close(); } catch (e) {} tES = null; } }
+function tHandle(room, key, msg) {
+  if (!msg || !TS || TS.room !== room || tSeen[key]) return;
+  tSeen[key] = 1;
+  let d = null; try { d = JSON.parse(msg.p); } catch (e) {}
+  if (d && d.type === "progress" && d.task === TASK_SLUG && /^[A-Z2-9]{10}$/.test(d.device || "")) {
+    storeProgress(d);
+    const m = fbMsg({ type: "ack", id: d.id, seq: d.seq }, 1900);
+    tAuth().then(tok => fbReq("POST", room + "/out/" + d.device, m, tok)).catch(() => {});
+  }
+  tAuth().then(tok => fbReq("DELETE", room + "/in/" + key, undefined, tok)).catch(() => { delete tSeen[key]; });
+}
+function tOnEv(es, room, e) {
+  if (es !== tES) return;
+  let v; try { v = JSON.parse(e.data); } catch (x) { return; }
+  if (!v) return;
+  const parts = String(v.path || "/").split("/").filter(Boolean);
+  if (!parts.length) { if (v.data && typeof v.data === "object") for (const k of Object.keys(v.data)) tHandle(room, k, v.data[k]); }
+  else if (parts.length === 1 && e.type === "put" && v.data && typeof v.data === "object") tHandle(room, parts[0], v.data);
+}
+async function tListen() {
+  tStop(); if (!TS) return;
+  if (!tRetry) onConn("wait");
+  const room = TS.room, here = () => TS && TS.room === room;
+  const later = () => { onConn("off"); tTimer = setTimeout(tListen, Math.min(30000, 2000 * 2 ** Math.min(tRetry++, 4))); };
+  try {
+    const tok = await tAuth(); if (!here()) return;
+    try { await fbReq("PUT", room + "/owner", (store.get(T_AUTH) || {}).uid, tok); }
+    catch (e) { if (here() && (e.status === 401 || e.status === 403)) { onConn("taken"); return; } throw e; }
+    if (!here()) return;
+    tStop();
+    const es = new EventSource(fbUrl(room + "/in", tok)); tES = es;
+    es.addEventListener("open", () => { if (es === tES) { tRetry = 0; onConn("live"); } });
+    es.addEventListener("put", e => tOnEv(es, room, e)); es.addEventListener("patch", e => tOnEv(es, room, e));
+    const drop = () => { if (es !== tES) return; tStop(); later(); };
+    es.addEventListener("auth_revoked", () => { tTok = null; drop(); });
+    es.addEventListener("cancel", () => { tTok = null; drop(); });
+    es.onerror = drop;
+    tTimer = setTimeout(() => { if (es === tES) { tTok = null; tListen(); } }, Math.max(60000, tTokExp - Date.now() - 360000));
+  } catch (e) { if (here()) later(); }
+}
+// Remove a class from Firebase (Clear, new link or 14-day removal); retried later if this laptop is offline.
+function tFbDel(room) { if (!/^[A-Z2-9]{6}$/.test(room || "")) return; const L = store.get(T_DEL) || []; if (!L.includes(room)) { L.push(room); store.set(T_DEL, L); } tFbDelRun(); }
+async function tFbDelRun() {
+  const L = store.get(T_DEL) || []; if (!L.length) return;
+  let tok; try { tok = await tAuth(); } catch (e) { return; }
+  const done = room => { const M = (store.get(T_DEL) || []).filter(x => x !== room); if (M.length) store.set(T_DEL, M); else store.del(T_DEL); };
+  for (const room of L.slice()) { try { await fbReq("DELETE", room, undefined, tok); done(room); } catch (e) { if (e.status === 401 || e.status === 403) done(room); } }
+}
+
+/* ---------- Student: attempt, resume after a refresh, timer that ignores time away ---------- */
+const DEVICE_KEY = TASK_SLUG + ":device", OUTBOX = TASK_SLUG + ":outbox:" + ROOM;
+const resumeKey = name => TASK_SLUG + ":resume:" + ROOM + ":" + nameKey(name);
+const deviceId = (() => { if (MODE !== "student") return ""; const d = store.get(DEVICE_KEY); if (typeof d === "string" && /^[A-Z2-9]{10}$/.test(d)) return d; const n = randCode(10); store.set(DEVICE_KEY, n); return n; })();
+let AT = null; // this attempt: { id, name, cls, startedAt, seq, activeMs, answers, savedAt }
+let runFrom = 0;
+// Press Start: returns the saved answers to put back (same device, same first name, not finished), or null for a new attempt.
+function beginAttempt(name, cls) {
+  const s = store.get(resumeKey(name));
+  const resumed = !!(s && s.id && Date.now() - s.savedAt <= KEEP_MS);
+  AT = resumed ? s : { id: Date.now().toString(36) + randCode(6), startedAt: Date.now(), seq: 0, activeMs: 0, answers: null };
+  AT.name = String(name).trim(); AT.cls = cls; runFrom = Date.now();
+  return resumed ? AT.answers : null;
+}
+function activeMs() { return AT ? AT.activeMs + (runFrom ? Date.now() - runFrom : 0) : 0; }
+// Call after every answer change, every Check answers and from the 1-second tick (about every 5 s). answers = anything JSON.
+function saveResume(answers) {
+  if (!AT || !runFrom) return;
+  AT.activeMs = activeMs(); runFrom = Date.now(); AT.answers = answers; AT.savedAt = Date.now();
+  store.set(resumeKey(AT.name), AT);
+}
+function finishAttempt() { AT.activeMs = activeMs(); runFrom = 0; store.del(resumeKey(AT.name)); } // on Submit or End: nothing left to resume
+
+/* ---------- Student: sending (whole progress each time, kept and resent until the teacher's screen confirms) ---------- */
+let boxMem = {}, stBusy = false; const tries = {};
+function box() { return store.get(OUTBOX) || boxMem; }
+function setBox(b) { boxMem = b; store.set(OUTBOX, b); }
+function allSent() { return !AT || !box()[AT.id]; }
+// parts: 0-1 for each checked part, null if not checked. overall: null until finished.
+function sendProgress(parts, finished, endedEarly) {
+  const r4 = x => Math.round(x * 10000) / 10000, done = parts.filter(v => typeof v === "number");
+  const overall = finished && done.length ? r4(done.reduce((a, b) => a + b, 0) / done.length) : null; // average of the checked parts' percentages
+  const now = Date.now(), b = box();
+  b[AT.id] = { type: "progress", task: TASK_SLUG, id: AT.id, seq: ++AT.seq, device: deviceId, name: AT.name, cls: AT.cls, startedAt: AT.startedAt, parts: parts.map(v => (typeof v === "number" ? r4(v) : null)), overall, finished: !!finished, endedEarly: !!endedEarly, submittedAt: finished ? now : null, savedAt: now };
+  if (!finished) store.set(resumeKey(AT.name), Object.assign({}, AT, { savedAt: now }));
+  setBox(b); delete tries[AT.id]; onSendStatus(false); stTick();
+  return overall;
+}
+async function stTick() {
+  if (MODE !== "student" || stBusy || !/^[A-Z2-9]{6}$/.test(ROOM) || !Object.keys(box()).length) return;
+  stBusy = true;
+  try {
+    for (const o of Object.values(box())) {
+      const t = tries[o.id] || (tries[o.id] = { n: 0, next: 0 });
+      if (Date.now() < t.next) continue;
+      t.next = Date.now() + Math.min(30000, 8000 * 2 ** t.n++);
+      const m = fbMsg(o); if (m) try { await fbReq("POST", ROOM + "/in", m); } catch (e) {}
+    }
+    let got = null; try { got = await fbReq("GET", ROOM + "/out/" + deviceId); } catch (e) {}
+    for (const k of Object.keys(got || {})) {
+      let d = null; try { d = JSON.parse(got[k].p); } catch (e) {}
+      fbReq("DELETE", ROOM + "/out/" + deviceId + "/" + k).catch(() => {});
+      const b = box(); if (d && d.type === "ack" && b[d.id] && d.seq >= b[d.id].seq) { delete b[d.id]; setBox(b); }
+    }
+  } finally { stBusy = false; }
+  if (AT) onSendStatus(allSent());
+}
+function studentInit() { // call once when MODE === "student"; also sends anything left over from an earlier visit
+  store.keys(TASK_SLUG + ":resume:").forEach(k => { const v = store.get(k); if (!v || !(Date.now() - v.savedAt <= KEEP_MS)) store.del(k); });
+  store.keys(TASK_SLUG + ":outbox:").forEach(k => { const b = store.get(k) || {}; Object.keys(b).forEach(i => { if (!(Date.now() - b[i].savedAt <= KEEP_MS)) delete b[i]; }); if (Object.keys(b).length) store.set(k, b); else store.del(k); });
+  stTick(); setInterval(stTick, 2000);
+}
+window.addEventListener("online", () => {
+  if (MODE === "teacher") { if (TS) { tRetry = 0; tListen(); } tFbDelRun(); }
+  else { Object.keys(tries).forEach(k => delete tries[k]); stTick(); }
+});
+
+
+/* =====================================================================
+   TEACHER SCREEN (bare address)
+   ===================================================================== */
 const pctNum = v => (typeof v === "number" ? Math.round(v * 100) : null);
 const band = p => (p === null ? "" : p >= 76 ? "g" : p >= 50 ? "o" : "r");
 const timeStr = ms => { try { return new Date(ms).toLocaleTimeString("en-AU", { hour: "numeric", minute: "2-digit" }); } catch (e) { return ""; } };
@@ -766,36 +1094,26 @@ const dayStr = ms => { try { return new Date(ms).toLocaleDateString("en-AU", { w
 const daysLeft = v => Math.max(0, Math.ceil((v.created + KEEP_MS - Date.now()) / DAY_MS));
 const leftTxt = v => { const d = daysLeft(v); return d <= 1 ? "Removed within a day" : "Removed in " + d + " days"; };
 
-function studentLink() {
-  const base = (location.origin && location.origin !== "null" ? location.origin + location.pathname : location.href.split(/[?#]/)[0]);
-  return base + "?room=" + TS.room + "&class=" + encodeURIComponent(TS.cls);
+// connection.js hooks
+function onTable() { if (TS && !$("t-live").hidden) renderTable(); }
+function onConn(state) {
+  if (state === "live") { $("tTaken").hidden = true; setConn("live", "Live: students can join"); }
+  else if (state === "taken") { $("tTaken").hidden = false; setConn("bad", "Not connected"); }
+  else if (state === "off") setConn("bad", "Not connected. Trying again…");
+  else setConn("wait", "Connecting…");
 }
-function savedClasses() {
-  const out = [];
-  try { Object.keys(localStorage).forEach(k => { if (k.startsWith(TASK_SLUG + ":room:")) { const v = store.get(k); if (v && v.room && v.rows) out.push(v); } }); } catch (e) {}
-  return out.sort((a, b) => b.created - a.created);
-}
-function goneNote(gone) {
-  if (!gone.length) return;
+function onExpired(gone) {
   const m = $("expiredMsg");
   m.textContent = (gone.length === 1 ? "Class " + gone[0] + "'s results were" : "Classes " + gone.join(", ") + "' results were") + " removed automatically after 14 days.";
   m.hidden = false;
+  if (!TS && !$("t-live").hidden) showSetup(); else if (!TS) listSaved();
 }
-
-function teacherInit() {
+function teacherStart() {
   $("teacher").hidden = false;
-  goneNote(purgeExpired());
-  tFbDelRun();
-  setInterval(() => {
-    const gone = purgeExpired();
-    if (TS && !store.get(roomKey(TS.room))) { tStop(); TS = null; store.del(CUR_KEY); showSetup(); }
-    goneNote(gone); tFbDelRun();
-    if (TS) $("tLeft").textContent = leftTxt(TS) + " (14 days after it was started). Download results to keep a copy.";
-    else listSaved();
-  }, 60 * 1000);
-  const cur = store.get(CUR_KEY);
-  const saved = cur ? store.get(roomKey(cur)) : null;
-  if (saved && saved.room && saved.rows) { TS = saved; showLive(); } else showSetup();
+  Calc.show(false);
+  teacherInit(); // removes classes over 14 days old, reopens the class that was open before a refresh
+  if (TS) showLive(); else showSetup();
+  setInterval(() => { if (TS) $("tLeft").textContent = leftTxt(TS) + " (14 days after it was started). Download results to keep a copy."; else listSaved(); }, 60 * 1000);
 }
 function showSetup() {
   $("t-setup").hidden = false; $("t-live").hidden = true;
@@ -815,7 +1133,7 @@ function listSaved() {
       el("b", { text: "Class " + v.cls }),
       el("span", { text: rows.length + (rows.length === 1 ? " student" : " students") + " · " + nFin + " finished" }),
       el("span", { class: "muted", text: "Started " + dayStr(v.created) + " · " + leftTxt(v) })]);
-    b.addEventListener("click", () => { TS = store.get(roomKey(v.room)) || v; $("expiredMsg").hidden = true; saveTS(); showLive(); });
+    b.addEventListener("click", () => { $("expiredMsg").hidden = true; if (openClass(v.room)) showLive(); else showSetup(); });
     wrap.appendChild(b);
   });
   box.appendChild(wrap);
@@ -825,9 +1143,8 @@ $("tForm").addEventListener("submit", e => { e.preventDefault(); if ($("tcl").va
 $("tStart").addEventListener("click", () => {
   const cls = $("tcl").value.trim().slice(0, 20);
   if (!cls) return;
-  TS = { room: newRoomCode(), cls, created: Date.now(), rows: {} };
   $("expiredMsg").hidden = true;
-  saveTS(); showLive();
+  startClass(cls); showLive();
 });
 function showLive() {
   $("t-setup").hidden = true; $("t-live").hidden = false;
@@ -836,144 +1153,38 @@ function showLive() {
   $("tResTitle").textContent = "Live results · " + TS.cls;
   $("printTitle").textContent = TASK_TITLE + " · " + TS.cls + " · " + new Date().toLocaleDateString("en-AU");
   $("tLeft").textContent = leftTxt(TS) + " (14 days after it was started). Download results to keep a copy.";
-  $("tTaken").hidden = true; $("tOff").hidden = true;
+  $("clearConfirm").hidden = true;
   renderTable();
-  tRetry = 0; tListen();
   window.scrollTo(0, 0);
 }
-$("tBack").addEventListener("click", () => { tStop(); TS = null; store.del(CUR_KEY); showSetup(); window.scrollTo(0, 0); });
+$("tBack").addEventListener("click", () => { closeClass(); showSetup(); window.scrollTo(0, 0); });
 $("copyBtn").addEventListener("click", () => {
   const txt = $("linkOut").value, done = () => { $("copyMsg").textContent = "Copied"; setTimeout(() => $("copyMsg").textContent = "", 2500); };
   const fallback = () => { const i = $("linkOut"); i.focus(); i.select(); try { document.execCommand("copy"); done(); } catch (e) { $("copyMsg").textContent = "Select the link and copy it"; } };
   try { navigator.clipboard.writeText(txt).then(done, fallback); } catch (e) { fallback(); }
 });
-
 function setConn(state, text) {
   const c = $("conn");
   c.className = "conn " + ({ live: "live", wait: "wait", bad: "bad" }[state] || "wait");
   $("connText").textContent = text;
   $("tOff").hidden = state !== "bad" || !$("tTaken").hidden;
 }
-// This laptop signs in to Firebase anonymously (no account needed), so only it can read and delete its classes' results.
-async function tAuth() {
-  if (tTok && Date.now() < tTokExp - 300000) return tTok;
-  const a = store.get(T_AUTH);
-  if (a && a.rt) {
-    const r = await fetch(FB_TOKEN + "token?key=" + FB.key, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "grant_type=refresh_token&refresh_token=" + encodeURIComponent(a.rt) });
-    if (r.ok) { const j = await r.json(); tTok = j.id_token; tTokExp = Date.now() + (Number(j.expires_in) || 3600) * 1000; if (j.refresh_token && j.refresh_token !== a.rt) { a.rt = j.refresh_token; store.set(T_AUTH, a); } return tTok; }
-    if (r.status >= 500) throw new Error("auth " + r.status);
-  }
-  const r = await fetch(FB_AUTH + "accounts:signUp?key=" + FB.key, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ returnSecureToken: true }) });
-  if (!r.ok) throw new Error("auth " + r.status);
-  const j = await r.json(); store.set(T_AUTH, { rt: j.refreshToken, uid: j.localId });
-  tTok = j.idToken; tTokExp = Date.now() + (Number(j.expiresIn) || 3600) * 1000; return tTok;
-}
-function tStop() { clearTimeout(tTimer); if (tES) { try { tES.close(); } catch (e) {} tES = null; } }
-function tReply(room, dev, x) { const m = fbMsg(x); if (!m) return; tAuth().then(tok => fbReq("POST", room + "/out/" + dev, m, tok)).catch(() => {}); }
-const tSeen = {};
-function tHandle(room, key, msg) {
-  if (!msg || !TS || TS.room !== room || tSeen[key]) return;
-  tSeen[key] = 1;
-  let d = null; try { d = JSON.parse(msg.p); } catch (e) {}
-  const dev = d && typeof d.device === "string" && /^[A-Z2-9]{10}$/.test(d.device) ? d.device : null;
-  if (d && dev) onStudentData({ send: x => tReply(room, dev, x) }, d);
-  tAuth().then(tok => fbReq("DELETE", room + "/in/" + key, undefined, tok)).catch(() => { delete tSeen[key]; });
-}
-function tOnEv(es, room, e) {
-  if (es !== tES) return;
-  let v; try { v = JSON.parse(e.data); } catch (x) { return; }
-  if (!v) return;
-  const parts = String(v.path || "/").split("/").filter(Boolean);
-  if (!parts.length) { if (v.data && typeof v.data === "object") for (const k of Object.keys(v.data)) tHandle(room, k, v.data[k]); }
-  else if (parts.length === 1 && e.type === "put" && v.data && typeof v.data === "object") tHandle(room, parts[0], v.data);
-}
-async function tListen() {
-  tStop(); setConn("wait", "Connecting…");
-  if (!TS) return;
-  const room = TS.room;
-  try {
-    const tok = await tAuth(); if (!TS || TS.room !== room) return;
-    const a = store.get(T_AUTH) || {};
-    try { await fbReq("PUT", room + "/owner", a.uid, tok); }
-    catch (e) { if (e.status === 401 || e.status === 403) { $("tTaken").hidden = false; setConn("bad", "Not connected"); return; } throw e; }
-    if (!TS || TS.room !== room) return;
-    $("tTaken").hidden = true;
-    const es = new EventSource(fbUrl(room + "/in", tok)); tES = es;
-    es.addEventListener("open", () => { if (es !== tES) return; tRetry = 0; setConn("live", "Live: students can join"); });
-    es.addEventListener("put", e => tOnEv(es, room, e)); es.addEventListener("patch", e => tOnEv(es, room, e));
-    const again = d => { if (es !== tES) return; tStop(); setConn("bad", "Not connected. Trying again…"); tTimer = setTimeout(tListen, d); };
-    es.addEventListener("auth_revoked", () => { tTok = null; again(500); });
-    es.addEventListener("cancel", () => { tTok = null; again(3000); });
-    es.onerror = () => again(Math.min(30000, 2000 * Math.pow(2, tRetry++)));
-    tTimer = setTimeout(() => { if (es === tES) { tTok = null; tListen(); } }, Math.max(60000, tTokExp - Date.now() - 360000));
-  } catch (e) {
-    if (!TS || TS.room !== room) return;
-    setConn("bad", "Not connected. Trying again…");
-    tTimer = setTimeout(tListen, Math.min(30000, 2000 * Math.pow(2, tRetry++)));
-  }
-}
-window.addEventListener("online", () => { if (MODE === "teacher" && TS) { tRetry = 0; tListen(); } tFbDelRun(); });
-// Remove a class's data from Firebase (Clear, new link, or the 14-day removal); retried later if this laptop is offline.
-function tFbDel(room) { if (!room) return; const L = store.get(T_DEL) || []; if (L.indexOf(room) < 0) { L.push(room); store.set(T_DEL, L); } tFbDelRun(); }
-async function tFbDelRun() {
-  const L = store.get(T_DEL) || []; if (!L.length) return;
-  let tok; try { tok = await tAuth(); } catch (e) { return; }
-  const drop = room => { const M = (store.get(T_DEL) || []).filter(x => x !== room); if (M.length) store.set(T_DEL, M); else store.del(T_DEL); };
-  for (const room of L.slice()) {
-    try { await fbReq("DELETE", room, undefined, tok); drop(room); }
-    catch (e) { if (e.status === 401 || e.status === 403) drop(room); }
-  }
-}
+$("newRoomBtn").addEventListener("click", () => { if (!TS) return; $("tTaken").hidden = true; newLink(); showLive(); });
 
-$("newRoomBtn").addEventListener("click", () => {
-  if (!TS) return;
-  const old = TS.room;
-  TS.room = newRoomCode();
-  store.del(roomKey(old)); tFbDel(old); saveTS();
-  showLive();
-});
-
-function onStudentData(conn, d) {
-  if (!d || d.type !== "progress" || !TS) return;
-  const name = String(d.name || "").trim().replace(/\s+/g, " ").slice(0, 40);
-  if (!name) return;
-  // One row per student: matched by device + name + attempt id (kept if the student reloads mid-task).
-  const dev = String(d.device || d.id || "").replace(/[^a-z0-9]/gi, "").slice(0, 24);
-  const att = String(d.id || "").replace(/[^a-z0-9]/gi, "").slice(0, 24);
-  const key = dev + "|" + nameKey(name) + "|" + att;
-  const now = Date.now();
-  let row = TS.rows[key];
-  if (!row) row = TS.rows[key] = { name, parts: PART_NAMES.map(() => null), overall: null, finished: false, joined: now, submittedAt: null };
-  row.name = name;
-  (Array.isArray(d.parts) ? d.parts : []).slice(0, NP).forEach((v, i) => { if (typeof v === "number" && v >= 0 && v <= 1) row.parts[i] = v; });
-  if (typeof d.overall === "number" && d.overall >= 0 && d.overall <= 1) row.overall = d.overall;
-  if (d.finished && d.endedEarly) row.endedEarly = true;
-  if (d.finished) { row.finished = true; if (!row.submittedAt) row.submittedAt = typeof d.submittedAt === "number" ? d.submittedAt : now; }
-  row.updated = now;
-  saveTS(); renderTable();
-  try { conn.send({ type: "ack", id: d.id, seq: d.seq }); } catch (e) {}
-}
-
-// Sortable columns: 0 Name, 1-8 parts, 9 Overall, 10 Status, 11 Submitted.
+// Sortable columns: 0 Name, 1-8 parts, 9 Overall, 10 Status, 11 Attempts, 12 Submitted.
 // First click ascending, next click descending, and so on. Blanks always go to the bottom.
-function tryNumbers(rows) {
-  const n = new Map(), by = {};
-  rows.slice().sort((a, b) => a.joined - b.joined).forEach(r => { const k = nameKey(r.name); by[k] = (by[k] || 0) + 1; n.set(r, by[k]); });
-  return n;
-}
-let TRY = new Map();
-const rowLabel = r => r.name;
+const C_OVERALL = NP + 1, C_STATUS = NP + 2, C_ATT = NP + 3, C_SUB = NP + 4;
 function sortKey(r, col) {
   if (col === 0) return nameKey(r.name);
   if (col >= 1 && col <= NP) return pctNum(r.parts[col - 1]);
-  if (col === NP + 1) return pctNum(r.overall);
-  if (col === NP + 2) return r.finished ? (r.endedEarly ? 1 : 2) : 0;
-  if (col === NP + 3) return r.submittedAt || null;
+  if (col === C_OVERALL) return pctNum(r.overall);
+  if (col === C_STATUS) return r.finished ? (r.endedEarly ? 1 : 2) : 0;
+  if (col === C_ATT) return r.attempts || null;
+  if (col === C_SUB) return r.submittedAt || null;
   return null;
 }
 function sortedRows() {
   const rows = Object.values(TS.rows).sort((a, b) => a.joined - b.joined);
-  TRY = tryNumbers(rows);
   const s = TS.sort;
   if (!s || typeof s.col !== "number") return rows;
   const dir = s.dir === "desc" ? -1 : 1;
@@ -999,45 +1210,48 @@ function sortTh(label, col, cls) {
   th.setAttribute("aria-sort", on ? (s.dir === "desc" ? "descending" : "ascending") : "none");
   return th;
 }
-
+const statusTxt = r => (r.finished && r.endedEarly ? "Ended early" : r.finished ? "✓ finished" : "in progress");
 function renderTable() {
+  if (!TS) return;
   const t = $("resTable"); t.replaceChildren();
   const rows = sortedRows();
   const head = el("tr", {}, [sortTh("Name", 0)]);
   PART_NAMES.forEach((n, i) => head.appendChild(sortTh((i + 1) + " " + n, i + 1, "pc")));
-  head.append(sortTh("Overall", NP + 1, "pc"), sortTh("Status", NP + 2), sortTh("Submitted", NP + 3));
+  head.append(sortTh("Overall", C_OVERALL, "pc"), sortTh("Status", C_STATUS), sortTh("Attempts", C_ATT, "pc"), sortTh("Submitted", C_SUB));
   t.appendChild(el("thead", {}, [head]));
   const body = el("tbody");
   rows.forEach(r => {
-    const tr = el("tr", {}, [el("td", { class: "name", text: rowLabel(r) })]);
+    const tr = el("tr", {}, [el("td", { class: "name", text: r.name })]); // names as text, never HTML
     const nd = r.finished && r.endedEarly; // ended early: parts never checked are "not done"
     r.parts.forEach(v => { const p = pctNum(v); tr.appendChild(el("td", { class: "pc " + (p === null && nd ? "nd" : band(p)), text: p === null ? (nd ? "not done" : "") : p + "%" })); });
     const o = pctNum(r.overall);
     tr.appendChild(el("td", { class: "pc " + (o === null && nd ? "nd" : band(o)), text: o === null ? (nd ? "not done" : "") : o + "%" }));
-    tr.appendChild(el("td", { class: "status" + (nd ? " ended" : r.finished ? " fin" : ""), text: nd ? "Ended early" : r.finished ? "✓ finished" : "in progress" }));
+    tr.appendChild(el("td", { class: "status" + (nd ? " ended" : r.finished ? " fin" : ""), text: statusTxt(r) }));
+    tr.appendChild(el("td", { class: "pc", text: String(r.attempts || 1) }));
     tr.appendChild(el("td", { text: r.submittedAt ? timeStr(r.submittedAt) : "" }));
     body.appendChild(tr);
   });
   t.appendChild(body);
-  // One row per student (two students with the same first name on different devices get separate rows).
   const nFin = rows.filter(r => r.finished).length;
   $("counts").textContent = rows.length + (rows.length === 1 ? " student" : " students") + " · " + nFin + " finished";
   $("emptyMsg").hidden = rows.length > 0;
 }
-
 $("dlBtn").addEventListener("click", () => {
+  if (!TS) return;
   const rows = sortedRows();
-  const q = v => '"' + String(v).replace(/"/g, '""') + '"';
-  const header = ["Name", "Class"].concat(PART_NAMES.map((n, i) => "Part " + (i + 1) + " " + n + " (%)"), ["Overall (%)", "Status", "Time submitted"]);
+  // Text that a spreadsheet could treat as a formula gets an apostrophe in front.
+  const safe = v => { const s = String(v); return /^[=+\-@]/.test(s) ? "'" + s : s; };
+  const q = v => '"' + safe(v).replace(/"/g, '""') + '"';
+  const header = ["Name"].concat(PART_NAMES.map((n, i) => "Part " + (i + 1) + " " + n + " (%)"), ["Overall (%)", "Status", "Attempts", "Submitted"]);
   const lines = [header.map(q).join(",")];
   rows.forEach(r => {
     const nd = r.finished && r.endedEarly;
-    const cells = [r.name, TS.cls].concat(r.parts.map(v => { const p = pctNum(v); return p === null ? (nd ? "not done" : "") : p; }));
+    const cells = [r.name].concat(r.parts.map(v => { const p = pctNum(v); return p === null ? (nd ? "not done" : "") : p; }));
     const o = pctNum(r.overall);
-    cells.push(o === null ? (nd ? "not done" : "") : o, nd ? "Ended early" : r.finished ? "finished" : "in progress", r.submittedAt ? timeStr(r.submittedAt) : "");
+    cells.push(o === null ? (nd ? "not done" : "") : o, nd ? "Ended early" : r.finished ? "finished" : "in progress", r.attempts || 1, r.submittedAt ? timeStr(r.submittedAt) : "");
     lines.push(cells.map(q).join(","));
   });
-  const blob = new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+  const blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
   const a = el("a", { href: URL.createObjectURL(blob), download: TASK_TITLE + " - " + TS.cls.replace(/[\\/:*?"<>|]/g, "-") + " - " + dateStr(Date.now()) + ".csv" });
   document.body.appendChild(a); a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
@@ -1045,15 +1259,7 @@ $("dlBtn").addEventListener("click", () => {
 $("printBtn").addEventListener("click", () => window.print());
 $("clearBtn").addEventListener("click", () => { $("clearConfirm").hidden = false; $("clearYes").focus(); });
 $("clearNo").addEventListener("click", () => { $("clearConfirm").hidden = true; });
-$("clearYes").addEventListener("click", () => { endClass(); });
-function endClass() {
-  $("clearConfirm").hidden = true;
-  tStop();
-  if (TS) { store.del(roomKey(TS.room)); tFbDel(TS.room); }
-  store.del(CUR_KEY); TS = null;
-  showSetup(); window.scrollTo(0, 0);
-}
-
+$("clearYes").addEventListener("click", () => { $("clearConfirm").hidden = true; clearClass(); showSetup(); window.scrollTo(0, 0); });
 
 /* =====================================================================
    STUDENT PAGE (the task)
@@ -1073,11 +1279,12 @@ const gcd = (a, b) => b ? gcd(b, a % b) : a;
 const sameSet = (x, y) => x.length === y.length && x.every(v => y.includes(v));
 
 /* ---------- State ---------- */
-let started = false, submitted = false, endedEarly = false, startTime = 0, endTime = 0, sel = null;
+let started = false, submitted = false, endedEarly = false, sel = null;
 const checked = {};
 const isLocked = p => submitted || !!checked[p];
 const Q = [];
 function reg(item) { Q.push(item); return item; }
+const WIDGETS = []; // drag, tap and Venn answers that aren't in a box: { get(), set(v) } for resume
 
 /* ---------- Answer checking (spaces are ignored) ---------- */
 const clean = s => String(s || "").replace(/\s+/g, "").replace("÷", "/").replace(",", ".");
@@ -1233,6 +1440,7 @@ function matchCards(o) {
     slotEls.forEach((s, i) => { s.replaceChildren(); if (slots[i] !== null) s.appendChild(cardEl(slots[i])); else s.textContent = "Drop a word here"; if (marked) s.classList.add(right(i) ? "okc" : "badc"); });
   }
   const W = { render };
+  WIDGETS.push({ get: () => slots.slice(), set: v => { if (Array.isArray(v)) v.forEach((x, k) => { if (k < slots.length) slots[k] = typeof x === "number" ? x : null; }); render(); } });
   const right = i => slots[i] !== null && slots[i] === targets[i].ans;
   render();
   targets.forEach((t, i) => reg({
@@ -1254,6 +1462,7 @@ function tiles(hostId, part, q, o) {
     b.addEventListener("click", () => { if (isLocked(part)) return; chosen.has(n) ? chosen.delete(n) : chosen.add(n); b.setAttribute("aria-pressed", chosen.has(n)); });
     box.appendChild(b); return b;
   });
+  WIDGETS.push({ get: () => [...chosen], set: v => { chosen.clear(); (Array.isArray(v) ? v : []).forEach(n => { if (o.nums.includes(n)) chosen.add(n); }); btns.forEach((b, k) => b.setAttribute("aria-pressed", chosen.has(o.nums[k]))); } });
   const wrap = el("div", { style: "display:grid;gap:8px" }, [box]);
   host.appendChild(wrap);
   reg({
@@ -1408,6 +1617,7 @@ function numVenn(o) {
     }));
   }
   const W = { render };
+  WIDGETS.push({ get: () => Object.assign({}, where), set: v => { nums.forEach(n => { const r = v && v[n]; where[n] = REG_ORDER.includes(r) ? r : null; }); render(); } });
   render();
   const regOK = r => sameSet(nums.filter(n => where[n] === r), correct[r]);
   REG_ORDER.forEach((r, k) => reg({
@@ -1572,11 +1782,11 @@ const T7 = { corner: "", rows: ["Year 7", "Year 8", "Total"], cols: ["Canteen", 
 regTable(gridTable($("tw7a"), T7), 7, "q7a", "tw", $("fb7a"), "Year 7 packed = 40 − 18 = 22. Year 8 canteen = 43 − 18 = 25. Year 8 total = 80 − 40 = 40 (check: 25 + 15 = 40). Packed total = 80 − 43 = 37 (check: 22 + 15 = 37).",
   { check: v => ({ kind: "int", n: v, d: 1 }), table: T7 });
 /* New stepped question (Part 7) */
-ans("p7d", 7, "q7d", { id: "7f", label: "Step 1: Number of students in Year 8", plain: true, kind: "int", n: 40, d: 1, show: "40", full: true, fb: "Use the Year 8 total: 25 + 15 = 40 students." });
-ans("p7d", 7, "q7d", { id: "7g", label: "Step 2: Number of students with a packed lunch", plain: true, kind: "int", n: 37, d: 1, show: "37", full: true, fb: "Use the packed lunch total: 22 + 15 = 37 students." });
-ans("p7d", 7, "q7d", { id: "7h", label: "Step 3: Number who are in Year 8 and have a packed lunch", plain: true, kind: "int", n: 15, d: 1, show: "15", full: true, fb: "And is one cell: row Year 8, column packed lunch = 15 students." });
-ans("p7d", 7, "q7d", { id: "7i", label: "Step 4: Number who are in Year 8 or have a packed lunch", plain: true, kind: "int", n: 62, d: 1, show: "62", full: true, fb: "Add Steps 1 and 2, then subtract Step 3 so the 15 students in both are only counted once: 40 + 37 − 15 = 62 students." });
-ans("p7d", 7, "q7d", { id: "7j", label: "Step 5: P(Year 8 or packed lunch)", kind: "frac", n: 62, d: 80, full: true, fb: "62 of the 80 students are in Year 8 or have a packed lunch, so the probability is 62/80." });
+ans("p7d", 7, "q7d", { id: "7f", label: "Step 1: Number of students in Year 7", plain: true, kind: "int", n: 40, d: 1, show: "40", full: true, fb: "Use the Year 7 total in the table: 40 students." });
+ans("p7d", 7, "q7d", { id: "7g", label: "Step 2: Number of students who buy from the canteen", plain: true, kind: "int", n: 43, d: 1, show: "43", full: true, fb: "Use the canteen total in the table: 43 students." });
+ans("p7d", 7, "q7d", { id: "7h", label: "Step 3: Number who are in Year 7 and buy from the canteen", plain: true, kind: "int", n: 18, d: 1, show: "18", full: true, fb: "And is one cell: row Year 7, column canteen = 18 students." });
+ans("p7d", 7, "q7d", { id: "7i", label: "Step 4: Number who are in Year 7 or buy from the canteen", plain: true, kind: "int", n: 65, d: 1, show: "65", full: true, fb: "Add Steps 1 and 2, then subtract Step 3 so the 18 students in both are only counted once: 40 + 43 − 18 = 65 students." });
+ans("p7d", 7, "q7d", { id: "7j", label: "Step 5: P(Year 7 or canteen)", kind: "frac", n: 65, d: 80, full: true, fb: "65 of the 80 students are in Year 7 or buy from the canteen, so the probability is 65/80." });
 ans("p7b", 7, "q7b", { id: "7a", label: "P(Year 8)", kind: "frac", n: 40, d: 80, fb: "Use the Year 8 total: 40 out of 80." });
 ans("p7b", 7, "q7b", { id: "7b", label: "P(Year 7 and packed lunch)", kind: "frac", n: 22, d: 80, fb: "And is one cell: row Year 7, column packed lunch = 22 out of 80." });
 ans("p7b", 7, "q7b", { id: "7c", label: "P(canteen or Year 8)", kind: "frac", n: 58, d: 80, fb: "Add each cell once: canteen (18 + 25) + Year 8 packed (15) = 58 out of 80." });
@@ -1623,7 +1833,9 @@ function show(name) {
   SCREENS.forEach(s => $("s-" + s).hidden = s !== name);
   cur = name;
   $("partNav").hidden = !isPart(name);
+  Calc.show(isPart(name) && !submitted);
   if (name === "review") buildReview();
+  if (started && !submitted) saveNow();
   updateNav(); window.scrollTo(0, 0);
 }
 const missingOn = {};
@@ -1678,16 +1890,7 @@ function setMark(qEl, score, max) {
   qEl.querySelector(".q-mark").textContent = score + " / " + max;
 }
 const smooth = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
-$("checkBtn").addEventListener("click", () => {
-  const p = +cur;
-  if (checked[p] || submitted) return;
-  if (!partItems(p).every(q => q.answered())) {
-    missingOn[p] = true;
-    const m = showMissing(p);
-    updateNav();
-    if (m[0]) m[0].scrollIntoView({ behavior: smooth(), block: "center" });
-    return;
-  }
+function markPart(p, restoring) {
   missingOn[p] = false;
   $("s-" + p).querySelectorAll(".missing").forEach(e => e.classList.remove("missing"));
   sel = null; checked[p] = true;
@@ -1700,18 +1903,30 @@ $("checkBtn").addEventListener("click", () => {
   r.className = "part-result " + (s === m ? "good" : "mixed");
   r.innerHTML = `<strong>Part ${p}: ${s}/${m} (${pct(s, m)})</strong><span>${s === m ? "All correct. Well done!" : "Read the feedback in the red boxes above, then go to the next part."}</span>`;
   r.hidden = false;
+  if (restoring) return;
   updateNav();
-  sendLive(); // this part's score goes to the teacher's screen
+  saveNow(); send(false); // this part's score goes to the teacher's screen
   const firstFb = $("s-" + p).querySelector(".fb");
   (firstFb || r).scrollIntoView({ behavior: smooth(), block: "center" });
+}
+$("checkBtn").addEventListener("click", () => {
+  const p = +cur;
+  if (checked[p] || submitted) return;
+  if (!partItems(p).every(q => q.answered())) {
+    missingOn[p] = true;
+    const m = showMissing(p);
+    updateNav();
+    if (m[0]) m[0].scrollIntoView({ behavior: smooth(), block: "center" });
+    return;
+  }
+  markPart(p, false);
 });
 
-/* ---------- Start ---------- */
+/* ---------- Start (same first name on the same device carries on the same attempt) ---------- */
 const studentClass = () => LINK_CLASS || $("cl").value.trim();
 const nameOK = () => $("fn").value.trim() && studentClass();
-["fn", "cl"].forEach(id => $(id).addEventListener("input", () => { $("startBtn").disabled = !nameOK(); $("doneMsg").hidden = true; }));
+["fn", "cl"].forEach(id => $(id).addEventListener("input", () => { $("startBtn").disabled = !nameOK(); }));
 $("nameForm").addEventListener("submit", e => { e.preventDefault(); if (nameOK()) $("startBtn").click(); });
-// Enter starts the task once the details are filled in; otherwise it moves to the box that is still empty.
 ["fn", "cl"].forEach(id => $(id).addEventListener("keydown", e => {
   if (e.key !== "Enter") return;
   e.preventDefault();
@@ -1719,51 +1934,99 @@ $("nameForm").addEventListener("submit", e => { e.preventDefault(); if (nameOK()
   if (!$("fn").value.trim()) $("fn").focus();
   else if (!LINK_CLASS) $("cl").focus();
 }));
+// Everything needed to put the task back after a refresh: every answer box, dropdown, drag/tap/Venn answer,
+// the checked parts and the part on screen.
+const boxes = () => [...document.querySelectorAll('#app section[id^="s-"] input.box')];
+const drops = () => [...document.querySelectorAll("#app select.dd")];
+function snapshot() {
+  return { v: 1, boxes: boxes().map(i => i.value), drops: drops().map(s => s.value), widgets: WIDGETS.map(w => w.get()),
+    checked: PARTS.filter(p => checked[p]), missing: PARTS.filter(p => missingOn[p]), cur };
+}
+function restore(a) {
+  if (!a || a.v !== 1) return;
+  boxes().forEach((i, k) => { if (a.boxes && typeof a.boxes[k] === "string") i.value = a.boxes[k]; });
+  drops().forEach((s, k) => { if (a.drops && typeof a.drops[k] === "string") s.value = a.drops[k]; });
+  WIDGETS.forEach((w, k) => { if (a.widgets) w.set(a.widgets[k]); });
+  (a.checked || []).forEach(p => { if (PARTS.includes(p) && !checked[p]) markPart(p, true); });
+  (a.missing || []).forEach(p => { if (!checked[p]) missingOn[p] = true; });
+  return typeof a.cur === "string" && (isPart(a.cur) || a.cur === "review") ? a.cur : null;
+}
+function saveNow() { if (started && !submitted) saveResume(snapshot()); }
+document.addEventListener("input", saveNow);
+document.addEventListener("change", saveNow);
+document.addEventListener("pointerup", () => setTimeout(saveNow, 0));
+document.addEventListener("click", () => setTimeout(saveNow, 0));
+window.addEventListener("pagehide", saveNow); // keeps the timer exact after a refresh or close
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") saveNow(); });
+const partFracs = () => PARTS.map(p => { if (!checked[p]) return null; const [s, m] = partScore(p); return m ? s / m : 0; });
+let finalOverall = null;
+function send(finished, early) { const o = sendProgress(partFracs(), !!finished, !!early); if (finished) finalOverall = o; return o; }
+
 $("startBtn").addEventListener("click", () => {
   if (!nameOK() || started) return;
-  // Students submit once: the same name can't start again on this device after submitting or ending early.
-  if (alreadyDone()) { $("doneMsg").hidden = false; return; }
-  started = true; startTime = Date.now();
-  beginAttempt();
+  started = true;
+  const saved = beginAttempt($("fn").value.trim(), studentClass());
   $("who").textContent = $("fn").value.trim() + " · " + studentClass();
   ["fn", "cl"].forEach(id => $(id).disabled = true);
-  $("top").hidden = false; $("endBtn").hidden = false; show("1"); tick(); setInterval(tick, 1000);
-  sendLive(); // name goes to the teacher's screen
+  $("top").hidden = false; $("endBtn").hidden = false;
+  let target = "1";
+  if (saved) {
+    target = restore(saved);
+    if (!target || (target === "review" && !allChecked())) target = String(Math.min(frontier(), NP));
+  }
+  show(target);
+  tick(); setInterval(tick, 1000);
+  onSendStatus(allSent());
+  send(false); // name goes to the teacher's screen
+  saveNow();
 });
-function elapsed() { const s = Math.floor(((submitted ? endTime : Date.now()) - startTime) / 1000); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+// Timer: counts up against the suggested time and ignores time away from the page. Nothing stops when time is up.
+const fmt = ms => { const s = Math.floor(ms / 1000); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+let lastSave = 0;
 function tick() {
   if (!started) return;
-  const t = $("timer"); t.textContent = elapsed() + (submitted ? "" : " / " + SUGGESTED_MINUTES + ":00");
-  t.classList.toggle("over", !submitted && Date.now() - startTime > SUGGESTED_MINUTES * 60000);
+  const ms = activeMs(), t = $("timer");
+  t.textContent = fmt(ms) + (submitted ? "" : " / " + SUGGESTED_MINUTES + ":00");
+  t.classList.toggle("over", !submitted && ms > SUGGESTED_MINUTES * 60000);
+  if (!submitted && Date.now() - lastSave > 5000) { lastSave = Date.now(); saveNow(); }
+  if (submitted) $("againBtn").disabled = !allSent();
 }
 window.addEventListener("beforeunload", e => {
   if (MODE !== "student") return;
-  if ((started && !submitted) || (submitted && !allSent())) { e.preventDefault(); e.returnValue = ""; }
+  if ((started && !submitted) || (started && !allSent())) { e.preventDefault(); e.returnValue = ""; }
 });
 
 /* ---------- Scores + submit ---------- */
-// Overall = total marks earned ÷ marks available. Ending early: only checked parts count; parts never checked are "not done".
-const countedParts = () => PARTS.filter(p => !endedEarly || checked[p]);
-function totals() { let s = 0, m = 0; countedParts().forEach(p => { const [a, b] = partScore(p); s += a; m += b; }); return [s, m]; }
+// Overall = the average of the part percentages (every part counts equally). Ended early: only checked parts.
+const pctTxt = x => Math.round(100 * x) + "%";
+function overallNow() { const f = partFracs().filter(v => typeof v === "number"); return f.length ? f.reduce((a, b) => a + b, 0) / f.length : null; }
 function buildReview() {
   const t = $("scoreTable"); t.replaceChildren();
   t.appendChild(el("tr", {}, [el("th", { text: "Part" }), el("th", { text: "Score", style: "text-align:right" }), el("th", { text: "Percent", style: "text-align:right" })]));
   PARTS.forEach(p => {
-    if (endedEarly && !checked[p]) { t.appendChild(el("tr", {}, [el("td", { text: p + ". " + PART_NAMES[p - 1] }), el("td", { class: "n", text: "not done" }), el("td", { class: "n", text: "not done" })])); return; }
+    if (!checked[p]) { t.appendChild(el("tr", {}, [el("td", { text: p + ". " + PART_NAMES[p - 1] }), el("td", { class: "n", text: "not done" }), el("td", { class: "n", text: "not done" })])); return; }
     const [s, m] = partScore(p);
     t.appendChild(el("tr", {}, [el("td", { text: p + ". " + PART_NAMES[p - 1] }), el("td", { class: "n", text: s + "/" + m }), el("td", { class: "n", text: pct(s, m) })]));
   });
-  const [s, m] = totals();
-  t.appendChild(el("tr", { class: "total" }, [el("td", { text: "Total" }), el("td", { class: "n", text: m ? s + "/" + m : "not done" }), el("td", { class: "n", text: m ? pct(s, m) : "not done" })]));
+  const o = submitted ? finalOverall : overallNow();
+  t.appendChild(el("tr", { class: "total" }, [el("td", { text: "Overall" }), el("td", { class: "n", text: "" }), el("td", { class: "n", text: o === null ? "not done" : pctTxt(o) })]));
+}
+function lockAll() {
+  clearSel();
+  document.querySelectorAll("#app input.box").forEach(i => i.readOnly = true);
+  document.querySelectorAll("#app select").forEach(x => x.disabled = true);
+  document.querySelectorAll("#app .missing").forEach(e => e.classList.remove("missing"));
+  $("endBtn").hidden = true; $("endConfirm").hidden = true;
+  $("submitBtn").hidden = true; $("revBack").hidden = true;
+  $("againBtn").hidden = false; $("againBtn").disabled = !allSent();
+  Calc.show(false);
 }
 $("submitBtn").addEventListener("click", () => {
   if (submitted || !allChecked()) return;
-  submitted = true; endTime = Date.now(); tick();
-  $("submitBtn").disabled = true; $("submitBtn").textContent = "Submitted"; $("revBack").hidden = true;
+  submitted = true; finishAttempt(); send(true, false); tick();
   $("revEyebrow").textContent = "Submitted"; $("revTitle").textContent = "Well done, " + $("fn").value.trim();
-  $("revSub").textContent = "Time taken: " + elapsed() + ". You can tap a part number at the top to look back at your feedback.";
-  $("endBtn").hidden = true; $("endConfirm").hidden = true;
-  sendLive(); finishAttempt();
+  $("revSub").textContent = "Time taken: " + fmt(activeMs()) + ". You can tap a part number at the top to look back at your feedback.";
+  lockAll(); buildReview(); onSendStatus(allSent());
 });
 
 /* ---------- End my task early ---------- */
@@ -1772,137 +2035,53 @@ $("endNo").addEventListener("click", () => { $("endConfirm").hidden = true; $("e
 $("endYes").addEventListener("click", () => {
   $("endConfirm").hidden = true;
   if (submitted) return;
-  endedEarly = true; submitted = true; endTime = Date.now(); tick();
-  clearSel();
-  document.querySelectorAll("#app input.box").forEach(i => i.readOnly = true);
-  document.querySelectorAll("#app select").forEach(x => x.disabled = true);
-  document.querySelectorAll("#app .missing").forEach(e => e.classList.remove("missing"));
-  $("endBtn").hidden = true;
-  $("submitBtn").hidden = true; $("revBack").hidden = true;
+  endedEarly = true; submitted = true; finishAttempt(); send(true, true); tick();
+  lockAll();
   $("revEyebrow").textContent = "Task ended"; $("revTitle").textContent = "Well done, " + $("fn").value.trim();
-  $("revSub").textContent = "Time taken: " + elapsed() + ". Your scores have been sent to your teacher. Parts you didn't check show as not done." + (PARTS.some(p => checked[p]) ? " You can tap a part number at the top to look back at your feedback." : "");
-  show("review");
-  sendLive(); finishAttempt();
+  $("revSub").textContent = "Time taken: " + fmt(activeMs()) + ". Your scores have been sent to your teacher. Parts you didn't check show as not done." + (PARTS.some(p => checked[p]) ? " You can tap a part number at the top to look back at your feedback." : "");
+  show("review"); onSendStatus(allSent());
 });
 
-/* =====================================================================
-   LIVE SENDING (student → teacher's screen)
-   Each update holds the student's whole progress, so a missed update is
-   covered by the next. Unsent results are kept in this browser and resent
-   until the teacher's screen confirms them.
-   ===================================================================== */
-const OUTBOX = TASK_SLUG + ":outbox:" + ROOM;
-const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-let attemptId = newId();
-const DEVICE_KEY = TASK_SLUG + ":device";
-const deviceId = (() => { const d = store.get(DEVICE_KEY); if (typeof d === "string" && /^[A-Z2-9]{10}$/.test(d)) return d; const n = randCode(10); store.set(DEVICE_KEY, n); return n; })();
+/* ---------- Start again (after Submit or End, once the results have reached the teacher's screen) ---------- */
+const AGAIN_KEY = TASK_SLUG + ":again";
+$("againBtn").addEventListener("click", () => {
+  if (!submitted || !allSent()) return;
+  Calc.clear();
+  try { sessionStorage.setItem(AGAIN_KEY, JSON.stringify({ name: $("fn").value.trim(), cls: studentClass() })); } catch (e) {}
+  location.reload(); // a fresh copy of every question; Start is pressed again for them below
+});
 
-/* ---------- One attempt per student ----------
-   The attempt keeps its id if the student reloads part-way through (same row on the teacher's screen).
-   After Submit or End my task, the same name can't start again on this device (students submit once). */
-const ATTEMPT_KEY = TASK_SLUG + ":attempt:" + ROOM;
-function alreadyDone() { const a = store.get(ATTEMPT_KEY); return !!(a && a.done && a.name === nameKey($("fn").value)); }
-function beginAttempt() {
-  const nk = nameKey($("fn").value), a = store.get(ATTEMPT_KEY);
-  attemptId = a && !a.done && a.name === nk && typeof a.id === "string" ? a.id : newId();
-  seq = 0;
-  store.set(ATTEMPT_KEY, { id: attemptId, name: nk, done: false, savedAt: Date.now() });
-}
-function finishAttempt() {
-  store.set(ATTEMPT_KEY, { id: attemptId, name: nameKey($("fn").value), done: true, savedAt: Date.now() });
-}
-let seq = 0, stBusy = false, lastPostFailed = false;
-const sentAt = {};
-
-function progressPayload() {
-  const r4 = x => Math.round(x * 10000) / 10000;
-  const parts = PARTS.map(p => { if (!checked[p]) return null; const [s, m] = partScore(p); return r4(s / m); });
-  let overall = null;
-  if (submitted) { const [s, m] = totals(); overall = m ? r4(s / m) : null; }
-  return { type: "progress", room: ROOM, id: attemptId, device: deviceId, seq: ++seq, name: $("fn").value.trim(), cls: studentClass(), parts, overall, finished: submitted, endedEarly, submittedAt: submitted ? endTime : null, acked: false };
-}
-// The outbox holds the latest update of every student on this device (e.g. a shared laptop), so nothing unsent is lost.
-let outboxMem = null; // copy in memory in case browser storage is blocked
-function getBox() {
-  let b = store.get(OUTBOX) || outboxMem;
-  if (b && b.type === "progress") b = { items: { [b.id]: b }, savedAt: b.savedAt }; // older single-result format
-  if (!b || typeof b.items !== "object" || !b.items) b = { items: {}, savedAt: Date.now() };
-  return b;
-}
-function saveBox(b) { outboxMem = b; store.set(OUTBOX, b); }
-const pending = () => Object.values(getBox().items).filter(o => o && !o.acked);
-function allSent() { return pending().length === 0; }
-function currentOutbox() { return getBox().items[attemptId] || null; }
-function sendLive() {
-  if (MODE !== "student") return;
-  const payload = progressPayload();
-  const b = getBox();
-  b.items[attemptId] = payload; b.savedAt = payload.savedAt = Date.now();
-  saveBox(b);
-  ensureConnection();
-  updateSendStatus();
-}
-// Each unconfirmed result is posted to Firebase (resent every 8 seconds until the teacher's screen confirms it).
-async function flushOutbox() {
-  for (const o of pending()) {
-    const k = o.id + ":" + o.seq;
-    if (sentAt[k] && Date.now() - sentAt[k] < 8000) continue;
-    sentAt[k] = Date.now();
-    const m = fbMsg(o); if (!m) continue;
-    try { await fbReq("POST", ROOM + "/in", m); lastPostFailed = false; }
-    catch (e) { lastPostFailed = !e.status; } // no status = no network; 401 = the teacher's screen hasn't opened this class yet
-  }
-}
-// Replies from the teacher's screen; only checked while something is waiting.
-async function stPoll() {
-  let got; try { got = await fbReq("GET", ROOM + "/out/" + deviceId); } catch (e) { return; }
-  if (!got || typeof got !== "object") return;
-  for (const k of Object.keys(got)) {
-    let d = null; try { d = JSON.parse(got[k] && got[k].p); } catch (e) {}
-    if (d && d.type === "ack") {
-      const b = getBox(), o = b.items[d.id];
-      if (o && d.seq >= o.seq && !o.acked) { o.acked = true; saveBox(b); }
-    }
-    fbReq("DELETE", ROOM + "/out/" + deviceId + "/" + k).catch(() => {});
-  }
-  updateSendStatus();
-}
-async function ensureConnection() {
-  if (MODE !== "student" || stBusy || allSent()) return;
-  stBusy = true;
-  try { await flushOutbox(); await stPoll(); } finally { stBusy = false; updateSendStatus(); }
-}
-setInterval(ensureConnection, 2000);
-window.addEventListener("online", () => { if (MODE === "student") { for (const k in sentAt) delete sentAt[k]; ensureConnection(); } });
-
-function updateSendStatus() {
+/* ---------- Sending status (connection.js hook) ---------- */
+function onSendStatus(sent) {
   if (MODE !== "student" || !started) return;
-  const o = currentOutbox();
-  const sent = (!o || o.acked) && allSent();
   const pill = $("liveStat");
   // Full wording, plus a short form that only shows on an upright phone (screen readers always get the full wording)
   const say = (long, short, cls) => { pill.className = "live-stat" + cls; pill.replaceChildren(el("span", { class: "ls-long", text: long }), el("span", { class: "ls-short", "aria-hidden": "true", text: short })); };
-  if (!sent && lastPostFailed) say("Can't reach the live results. Keep this page open", "Not sent", "");
-  else if (sent) say("Sent to your teacher ✓", "✓ Sent", " ok");
-  else say("Waiting for your teacher's screen…", "Waiting…", "");
+  if (sent) say("Sent to your teacher ✓", "✓ Sent", " ok");
+  else say("Waiting for your teacher's screen. Keep this page open…", "Waiting…", "");
   if (submitted) {
     const s = $("saveStatus"); s.hidden = false;
     if (sent) { s.className = "save ok"; s.textContent = "Sent to your teacher ✓"; }
     else { s.className = "save wait"; s.textContent = "Waiting for your teacher's screen. Keep this page open and your results will send automatically."; }
+    $("againBtn").disabled = !sent;
   }
 }
 
 /* ---------- Start the right page ---------- */
 if (MODE === "teacher") {
-  teacherInit();
+  teacherStart();
 } else {
   $("app").hidden = false;
   document.title = TASK_TITLE;
+  Calc.show(false);
   if (LINK_CLASS) { $("classTag").hidden = false; $("classShow").textContent = LINK_CLASS; }
   else { $("classField").hidden = false; $("cl").required = true; }
-  // A result from an earlier visit that never reached the teacher is sent now.
-  purgeExpired();
-  if (!allSent()) ensureConnection();
+  studentInit(); // also sends anything left over from an earlier visit
+  let again = null; try { again = JSON.parse(sessionStorage.getItem(AGAIN_KEY) || "null"); sessionStorage.removeItem(AGAIN_KEY); } catch (e) {}
+  if (again && again.name) {
+    $("fn").value = again.name; if (!LINK_CLASS && again.cls) $("cl").value = again.cls;
+    $("startBtn").disabled = !nameOK(); if (nameOK()) $("startBtn").click();
+  }
 }
 </script>
 </body>
